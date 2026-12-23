@@ -1,0 +1,11 @@
+#include "Base.xcconfig"
+SWIFT_OPTIMIZATION_LEVEL = -O
+SWIFT_COMPILATION_MODE = wholemodule
+GCC_OPTIMIZATION_LEVEL = s
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+ENABLE_TESTABILITY = NO
+VALIDATE_PRODUCT = YES
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = RELEASE $(inherited)
+// Distribution builds must carry only the entitlements in App/Torrentia.entitlements;
+// Xcode otherwise injects com.apple.security.get-task-allow (debugger attach).
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO

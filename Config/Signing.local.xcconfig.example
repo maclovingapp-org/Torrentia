@@ -1,0 +1,6 @@
+// Copy to Config/Signing.local.xcconfig (git-ignored) to sign with your own certificate.
+// Find your team ID with:  security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+// (it is the OU= value). Without this file, builds are signed ad hoc.
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM =
+TORRENTIA_HARDENED_RUNTIME = YES

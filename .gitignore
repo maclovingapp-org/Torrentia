@@ -1,0 +1,13 @@
+build/
+dist/
+Vendor/src/
+Vendor/work/
+Vendor/out/
+Vendor/deps-build.log
+*.xcuserstate
+xcuserdata/
+.DS_Store
+DerivedData/
+Config/Signing.local.xcconfig
+graphify-out/
+.serena/

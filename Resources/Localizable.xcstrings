@@ -1,0 +1,3380 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    " " : {
+
+    },
+    " — turned on by a schedule or power policy" : {
+
+    },
+    "%@ kB" : {
+      "comment" : "Kilobytes, as in 0.5 kB"
+    },
+    "%@ left" : {
+
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@ of downloaded data will be moved to the Trash. Transfers stop immediately." : {
+
+    },
+    "%@ rules, updated %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ rules, updated %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld active" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld active"
+          }
+        }
+      }
+    },
+    "%@%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@ %3$@"
+          }
+        }
+      }
+    },
+    "%@%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@%3$@"
+          }
+        }
+      }
+    },
+    "%@, %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@. %3$@"
+          }
+        }
+      }
+    },
+    "%@/s" : {
+      "comment" : "Transfer speed, e.g. 1.2 MB/s"
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld Torrents Selected" : {
+
+    },
+    "%lld active of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld active of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld file(s) already exist and will be checked, not overwritten blindly." : {
+
+    },
+    "%lld files" : {
+
+    },
+    "%lld items ready to add" : {
+
+    },
+    "%lld line(s) aren’t valid tracker URLs." : {
+
+    },
+    "%lld min" : {
+
+    },
+    "%lld min idle" : {
+
+    },
+    "%lld min seeding" : {
+
+    },
+    "%lld nodes" : {
+
+    },
+    "%lld of %lld current items would be added." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld current items would be added."
+          }
+        }
+      }
+    },
+    "%lld of %lld files · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld files · %3$@"
+          }
+        }
+      }
+    },
+    "%lld of %lld pieces downloaded" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld pieces downloaded"
+          }
+        }
+      }
+    },
+    "%lld peers" : {
+
+    },
+    "%lld pieces no connected peer has" : {
+
+    },
+    "%lld seeds" : {
+
+    },
+    "%lld selected · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld selected · %2$@"
+          }
+        }
+      }
+    },
+    "%lld torrent(s) store data there and were paused. Nothing was deleted; they’ll resume when the drive is back." : {
+
+    },
+    "%lld torrents" : {
+
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "(next day)" : {
+
+    },
+    "1 file" : {
+
+    },
+    "1 hour" : {
+
+    },
+    "1 item ready to add" : {
+
+    },
+    "1 min" : {
+
+    },
+    "1 peer" : {
+
+    },
+    "1 seed" : {
+
+    },
+    "1 torrent" : {
+
+    },
+    "1. Open System Settings → Network → Firewall." : {
+
+    },
+    "2. Click Options…" : {
+
+    },
+    "3. Find Torrentia (or add it with +) and choose “Allow incoming connections”." : {
+
+    },
+    "30 min" : {
+
+    },
+    "5 min" : {
+
+    },
+    "< 1s" : {
+
+    },
+    "> 1 year" : {
+
+    },
+    "A calm, fast BitTorrent client for your Mac." : {
+
+    },
+    "A connection through your public address reached Torrentia. Peers can most likely connect in." : {
+
+    },
+    "A file looks like media or a document but its real extension is executable." : {
+
+    },
+    "A proxy changes the path your traffic takes. It doesn’t make you anonymous, and peers still see what you share." : {
+
+    },
+    "A torrent couldn’t be restored" : {
+
+    },
+    "A web interface for starting, pausing, adding and removing torrents from a browser." : {
+
+    },
+    "About" : {
+
+    },
+    "Absolute file paths" : {
+
+    },
+    "Accepting connections" : {
+
+    },
+    "Accepting incoming connections lets more peers reach you, which improves speeds and helps the swarm. Torrentia still works with outgoing connections only." : {
+
+    },
+    "Access" : {
+
+    },
+    "Access Log" : {
+
+    },
+    "Access from other devices requires a TLS certificate." : {
+
+    },
+    "Access to the folder for “%@” was denied. Choose the folder again to grant access." : {
+
+    },
+    "Access to the folder for “Sample Collection” was denied. Choose the folder again to grant access." : {
+
+    },
+    "Actions" : {
+
+    },
+    "Active" : {
+
+    },
+    "Active Torrents" : {
+
+    },
+    "Active for" : {
+
+    },
+    "Active now: %@" : {
+
+    },
+    "Activity" : {
+
+    },
+    "Add" : {
+
+    },
+    "Add Condition" : {
+
+    },
+    "Add Feed" : {
+
+    },
+    "Add Feed…" : {
+
+    },
+    "Add Group…" : {
+
+    },
+    "Add HTTPS feeds in the RSS window. Rules match titles by text, wildcard or regular expression, with include/exclude words, episode ranges, quality and size." : {
+
+    },
+    "Add HTTPS feeds, then create rules that add matching torrents automatically. Preview matches before enabling a rule." : {
+
+    },
+    "Add Magnet Link or URL" : {
+
+    },
+    "Add Magnet Link…" : {
+
+    },
+    "Add Magnet or URL…" : {
+
+    },
+    "Add Rule" : {
+
+    },
+    "Add a magnet link or torrent URL (⌘L)" : {
+
+    },
+    "Add paused" : {
+
+    },
+    "Add torrent files placed in a folder automatically" : {
+
+    },
+    "Add torrents paused" : {
+
+    },
+    "Added" : {
+
+    },
+    "Added by you" : {
+
+    },
+    "Added files are moved into an “Added” subfolder so they aren’t added twice. Torrents added this way start paused if the Security Center flags anything." : {
+
+    },
+    "Added to new public torrents (never to private ones). One URL per line." : {
+
+    },
+    "Added within (days)" : {
+
+    },
+    "Adding Torrents" : {
+
+    },
+    "Address" : {
+
+    },
+    "Advanced" : {
+
+    },
+    "Advanced. Off by default." : {
+
+    },
+    "All" : {
+
+    },
+    "All conditions" : {
+
+    },
+    "All files" : {
+
+    },
+    "Allow Remote Access from the local network?" : {
+
+    },
+    "Allow at least one active torrent." : {
+
+    },
+    "Allow devices on the local network" : {
+
+    },
+    "Allow on Local Network" : {
+
+    },
+    "Allow unencrypted only" : {
+
+    },
+    "Allowed networks (CIDR, comma-separated)" : {
+
+    },
+    "Already downloaded (duplicate)" : {
+
+    },
+    "Already in your library" : {
+
+    },
+    "Alternative" : {
+
+    },
+    "Alternative Limits" : {
+
+    },
+    "Alternative Speeds" : {
+
+    },
+    "Alternative Speeds On" : {
+
+    },
+    "Alternative speeds" : {
+
+    },
+    "Alternative speeds are on (↓ %@, ↑ %@)%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Alternative speeds are on (↓ %1$@, ↑ %2$@)%3$@"
+          }
+        }
+      }
+    },
+    "Announcing…" : {
+
+    },
+    "Any" : {
+
+    },
+    "Any condition" : {
+
+    },
+    "Appearance" : {
+
+    },
+    "Apply" : {
+
+    },
+    "Apply Limits" : {
+
+    },
+    "Apply label" : {
+
+    },
+    "Apply limits to peers on the local network" : {
+
+    },
+    "Ask Trackers for More Peers" : {
+
+    },
+    "Ask before removing torrents" : {
+
+    },
+    "Ask my router to forward the port (UPnP / NAT-PMP)" : {
+
+    },
+    "Ask my router to open the port automatically" : {
+
+    },
+    "Asks your router to forward the port. Uses the local network." : {
+
+    },
+    "Automatic" : {
+
+    },
+    "Availability" : {
+
+    },
+    "Availability %@" : {
+
+    },
+    "Availability among connected peers: %@" : {
+
+    },
+    "Back" : {
+
+    },
+    "Bandwidth" : {
+
+    },
+    "Bandwidth Group" : {
+
+    },
+    "Bandwidth Groups" : {
+
+    },
+    "Bandwidth group" : {
+
+    },
+    "Before adding, Torrentia shows the files, their sizes and free space at the destination. Uncheck files you don’t want, or set priorities." : {
+
+    },
+    "Behind carrier-grade NAT (common on mobile and some broadband), no setting on your Mac can open the port. Torrentia will keep working with outgoing connections." : {
+
+    },
+    "Beta" : {
+
+    },
+    "Binding to a VPN interface keeps BitTorrent traffic on it. Whether that protects your privacy depends on the VPN provider." : {
+
+    },
+    "BitTorrent v1" : {
+
+    },
+    "BitTorrent v2" : {
+
+    },
+    "Blocklist URL (HTTPS)" : {
+
+    },
+    "Blocklists must be downloaded over HTTPS." : {
+
+    },
+    "Blocks connections to listed addresses. Lists are parsed in a streaming fashion and never executed." : {
+
+    },
+    "Bootstrap nodes" : {
+
+    },
+    "Bottom" : {
+
+    },
+    "Buffered reads and writes (lower memory)" : {
+
+    },
+    "Buffering" : {
+
+    },
+    "Buffering…" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancelled." : {
+
+    },
+    "Cancelled. Nothing was saved." : {
+
+    },
+    "Can’t Preview Yet" : {
+
+    },
+    "Case sensitive" : {
+
+    },
+    "Caution" : {
+
+    },
+    "Certificate fingerprint (SHA-256)" : {
+
+    },
+    "Change…" : {
+
+    },
+    "Channel" : {
+
+    },
+    "Check Now" : {
+
+    },
+    "Check for Updates…" : {
+
+    },
+    "Check for updates automatically" : {
+
+    },
+    "Checking" : {
+
+    },
+    "Checks torrents for risky files before you add them." : {
+
+    },
+    "Choose" : {
+
+    },
+    "Choose App…" : {
+
+    },
+    "Choose Download Folder…" : {
+
+    },
+    "Choose Folder…" : {
+
+    },
+    "Choose a Download Folder" : {
+
+    },
+    "Choose a P2P, DAT or CIDR blocklist (optionally gzip-compressed)" : {
+
+    },
+    "Choose a file or folder to share" : {
+
+    },
+    "Choose a folder to watch for .torrent files" : {
+
+    },
+    "Choose a network interface for VPN-only mode." : {
+
+    },
+    "Choose an app to open completed downloads with" : {
+
+    },
+    "Choose compact or comfortable rows in Settings › General or the View menu. Right-click the column headers to show or hide columns." : {
+
+    },
+    "Choose one or more .torrent files" : {
+
+    },
+    "Choose the new location" : {
+
+    },
+    "Choose what to share" : {
+
+    },
+    "Choose where Torrentia saves downloads" : {
+
+    },
+    "Choose where to save “%@”" : {
+
+    },
+    "Choose “Download in order” to download pieces sequentially — useful for previewing media while it downloads." : {
+
+    },
+    "Choose…" : {
+
+    },
+    "Chosen" : {
+
+    },
+    "Chosen app" : {
+
+    },
+    "Chosen folder" : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear Download History" : {
+
+    },
+    "Clear Error and Retry" : {
+
+    },
+    "Close player" : {
+
+    },
+    "Closed port: use Network Health to test. Check the firewall steps and your router; many networks can’t accept incoming connections, which is fine." : {
+
+    },
+    "Closing the window keeps transfers running. Quit Torrentia (⌘Q) to stop them; progress is saved and resumes next time." : {
+
+    },
+    "Collapse %@" : {
+
+    },
+    "Collapse All" : {
+
+    },
+    "Collapse player" : {
+
+    },
+    "Color" : {
+
+    },
+    "Comfortable" : {
+
+    },
+    "Comma-separated patterns, matched against names and paths" : {
+
+    },
+    "Comment" : {
+
+    },
+    "Compact" : {
+
+    },
+    "Comparison" : {
+
+    },
+    "Completed" : {
+
+    },
+    "Completion actions can notify, reveal, move, label, stop seeding or open an app you choose. Scripts are an advanced opt-in and must live in Torrentia’s Application Scripts folder." : {
+
+    },
+    "Congestion-friendly transport that yields to other traffic." : {
+
+    },
+    "Connected" : {
+
+    },
+    "Connected seeds / peers" : {
+
+    },
+    "Connections" : {
+
+    },
+    "Contains Mac apps or executables" : {
+
+    },
+    "Contains Windows programs" : {
+
+    },
+    "Contains disk images" : {
+
+    },
+    "Contains excluded word “%@”" : {
+
+    },
+    "Contains installer packages" : {
+
+    },
+    "Contains scripts" : {
+
+    },
+    "Contains symbolic links" : {
+
+    },
+    "Contains text" : {
+
+    },
+    "Continue" : {
+
+    },
+    "Copy" : {
+
+    },
+    "Copy Info Hash" : {
+
+    },
+    "Copy Magnet Link" : {
+
+    },
+    "Couldn’t add torrent" : {
+
+    },
+    "Couldn’t move data to the Trash" : {
+
+    },
+    "Couldn’t move “%@”" : {
+
+    },
+    "Couldn’t rename the file" : {
+
+    },
+    "Couldn’t use that folder" : {
+
+    },
+    "Create" : {
+
+    },
+    "Create Pairing Code" : {
+
+    },
+    "Create Torrent" : {
+
+    },
+    "Create Torrent…" : {
+
+    },
+    "Create v1, v2 or hybrid torrents from a file or folder. Hybrid is the most compatible." : {
+
+    },
+    "Created and validated: %lld file(s), %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Created and validated: %1$lld file(s), %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "Created by" : {
+
+    },
+    "Created in Torrentia" : {
+
+    },
+    "Created on" : {
+
+    },
+    "Creating Torrents" : {
+
+    },
+    "Critical" : {
+
+    },
+    "Current" : {
+
+    },
+    "Currently matches %lld torrent(s)" : {
+
+    },
+    "Custom limits" : {
+
+    },
+    "DHT" : {
+
+    },
+    "DHT %lld" : {
+
+    },
+    "DHT and peer exchange on; local discovery and router port mapping %@." : {
+
+    },
+    "DHT nodes" : {
+
+    },
+    "Damaged saved data: Torrentia restores the last good copy and keeps the damaged file for diagnosis. Export diagnostics from the File menu if problems continue." : {
+
+    },
+    "Data location" : {
+
+    },
+    "Date Added" : {
+
+    },
+    "Dates" : {
+
+    },
+    "Deeply nested folders" : {
+
+    },
+    "Default" : {
+
+    },
+    "Default Folder" : {
+
+    },
+    "Default Trackers" : {
+
+    },
+    "Default folder" : {
+
+    },
+    "Defaults are conservative for 8 GB Macs. The disk access mode takes effect after relaunching." : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete %@" : {
+
+    },
+    "Delete Label" : {
+
+    },
+    "Delete Rule" : {
+
+    },
+    "Denied folder access: choose the folder again in Settings › Downloads. Torrentia only accesses folders you pick." : {
+
+    },
+    "Destination" : {
+
+    },
+    "Details" : {
+
+    },
+    "Diagnostics" : {
+
+    },
+    "Diagnostics are redacted: tracker passkeys, tokens, home-folder paths and parts of IP addresses are removed." : {
+
+    },
+    "Didn’t connect (many routers don’t support this test)" : {
+
+    },
+    "Direction" : {
+
+    },
+    "Disable" : {
+
+    },
+    "Disabled" : {
+
+    },
+    "Disables DHT, PEX and local discovery; peers come only from trackers." : {
+
+    },
+    "Disk Space" : {
+
+    },
+    "Disk access" : {
+
+    },
+    "Disk and Memory" : {
+
+    },
+    "Disk images can contain apps. macOS checks their contents when you open them." : {
+
+    },
+    "Disk threads" : {
+
+    },
+    "Dismiss" : {
+
+    },
+    "Distributed Hash Table (DHT)" : {
+
+    },
+    "Done" : {
+
+    },
+    "Don’t Download" : {
+
+    },
+    "Don’t ask again" : {
+
+    },
+    "Don’t count slow torrents toward these limits" : {
+
+    },
+    "Don’t move" : {
+
+    },
+    "Down" : {
+
+    },
+    "Download" : {
+
+    },
+    "Download %@" : {
+
+    },
+    "Download %@, upload %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Download %1$@, upload %2$@"
+          }
+        }
+      }
+    },
+    "Download (KiB/s)" : {
+
+    },
+    "Download All" : {
+
+    },
+    "Download Order" : {
+
+    },
+    "Download Rules" : {
+
+    },
+    "Download Speed" : {
+
+    },
+    "Download and share torrents with the proven libtorrent engine — v1, v2 and hybrid." : {
+
+    },
+    "Download complete" : {
+
+    },
+    "Download folder unavailable" : {
+
+    },
+    "Download in order" : {
+
+    },
+    "Download limit" : {
+
+    },
+    "Download pieces in order" : {
+
+    },
+    "Downloaded" : {
+
+    },
+    "Downloaded and verified" : {
+
+    },
+    "Downloaded apps keep the macOS quarantine flag, so Gatekeeper checks them before they first open." : {
+
+    },
+    "Downloaded files stay where they are. You can add the torrent again later to resume seeding." : {
+
+    },
+    "Downloaded this session" : {
+
+    },
+    "Downloading" : {
+
+    },
+    "Downloading from this peer" : {
+
+    },
+    "Downloading in order" : {
+
+    },
+    "Downloads" : {
+
+    },
+    "Downloads %@" : {
+
+    },
+    "Downloads at once" : {
+
+    },
+    "Downloads go to Torrentia’s own folder until you choose one." : {
+
+    },
+    "Downloads go to “%@.lastPathComponent”." : {
+
+    },
+    "Downloads paused to save disk space" : {
+
+    },
+    "Drive disconnected: affected torrents pause and resume automatically when the drive is back. Nothing is deleted." : {
+
+    },
+    "Drop torrent files, magnet links or URLs" : {
+
+    },
+    "Dry Run" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit Label" : {
+
+    },
+    "Edit Label…" : {
+
+    },
+    "Edit Smart Filter" : {
+
+    },
+    "Edit Smart Filter…" : {
+
+    },
+    "Edit Trackers" : {
+
+    },
+    "Edit Trackers…" : {
+
+    },
+    "Enable" : {
+
+    },
+    "Enable Remote Access" : {
+
+    },
+    "Enable Scripts" : {
+
+    },
+    "Enable at least one of IPv4 or IPv6." : {
+
+    },
+    "Enable at least one of TCP or µTP." : {
+
+    },
+    "Enabled" : {
+
+    },
+    "Encrypted" : {
+
+    },
+    "Encrypted connection" : {
+
+    },
+    "Encryption" : {
+
+    },
+    "Encryption, proxies and VPN binding change how traffic travels. None of them makes you anonymous." : {
+
+    },
+    "Endpoints" : {
+
+    },
+    "Engine" : {
+
+    },
+    "Enter a proxy host and a port between 1 and 65535." : {
+
+    },
+    "Enter a title pattern or at least one required word." : {
+
+    },
+    "Episode is in range" : {
+
+    },
+    "Episode is outside %@" : {
+
+    },
+    "Episode ranges look like “1x01-1x10; 2x-”." : {
+
+    },
+    "Episodes" : {
+
+    },
+    "Error" : {
+
+    },
+    "Errors" : {
+
+    },
+    "Exclude" : {
+
+    },
+    "Existing files will be checked against the torrent. Matching pieces are reused; mismatched data is re-downloaded." : {
+
+    },
+    "Expand %@" : {
+
+    },
+    "Expand All" : {
+
+    },
+    "Expand player" : {
+
+    },
+    "Expires %@" : {
+
+    },
+    "Export Diagnostics…" : {
+
+    },
+    "Failed" : {
+
+    },
+    "Failed: %@" : {
+
+    },
+    "Failures" : {
+
+    },
+    "Feed URL (https://…)" : {
+
+    },
+    "Feeds" : {
+
+    },
+    "Feeds must use HTTPS." : {
+
+    },
+    "Fetching metadata" : {
+
+    },
+    "Fetching metadata · %@" : {
+
+    },
+    "Fewer" : {
+
+    },
+    "Field" : {
+
+    },
+    "File %@ downloaded" : {
+
+    },
+    "File actions" : {
+
+    },
+    "File selection options" : {
+
+    },
+    "Files" : {
+
+    },
+    "Files already exist at the destination" : {
+
+    },
+    "Files appear once peers send the torrent’s metadata." : {
+
+    },
+    "Files keep macOS quarantine, so apps are checked before they first open." : {
+
+    },
+    "Files marked executable" : {
+
+    },
+    "Filter files" : {
+
+    },
+    "Filters, Labels and Search" : {
+
+    },
+    "Find Torrents" : {
+
+    },
+    "Find peers on this local network" : {
+
+    },
+    "Findings are advice. Torrentia verifies that downloaded pieces match the torrent, but can’t tell whether content is benign. Files keep macOS quarantine so Gatekeeper checks apps before they open." : {
+
+    },
+    "Finds peers on this network; macOS may ask for Local Network access." : {
+
+    },
+    "Finds peers without trackers. Off automatically for private torrents." : {
+
+    },
+    "Finished" : {
+
+    },
+    "Firewall" : {
+
+    },
+    "Folder" : {
+
+    },
+    "Folders are nested %lld levels deep." : {
+
+    },
+    "For safety, macOS only lets Torrentia run scripts you place in ~/Library/Application Scripts/com.macloving.torrentia yourself." : {
+
+    },
+    "Force Start" : {
+
+    },
+    "Force start" : {
+
+    },
+    "Force-started (bypasses the queue)" : {
+
+    },
+    "Force-started torrents always run, regardless of these limits." : {
+
+    },
+    "Format" : {
+
+    },
+    "Found on the local network" : {
+
+    },
+    "Found through DHT" : {
+
+    },
+    "Found through peer exchange" : {
+
+    },
+    "Free space" : {
+
+    },
+    "From" : {
+
+    },
+    "From a feed this rule doesn’t watch" : {
+
+    },
+    "General" : {
+
+    },
+    "Generate New Certificate" : {
+
+    },
+    "Generate Strong Password" : {
+
+    },
+    "Getting Started" : {
+
+    },
+    "Global limits: %@, then %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Global limits: %1$@, then %2$@."
+          }
+        }
+      }
+    },
+    "Group" : {
+
+    },
+    "Hashing %lld of %lld pieces" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Hashing %1$lld of %2$lld pieces"
+          }
+        }
+      }
+    },
+    "Hashing runs in the background and can be cancelled. The result is validated before you save it, and Torrentia can start seeding it right away." : {
+
+    },
+    "Hashing threads" : {
+
+    },
+    "Help" : {
+
+    },
+    "Help peers reach you" : {
+
+    },
+    "Hidden files" : {
+
+    },
+    "Hidden text-direction characters" : {
+
+    },
+    "Hide" : {
+
+    },
+    "Hide Inspector" : {
+
+    },
+    "Hides the client name and version from peers and trackers. Some private trackers reject this. It doesn’t make you anonymous." : {
+
+    },
+    "High" : {
+
+    },
+    "History builds up while this tab is open." : {
+
+    },
+    "Host" : {
+
+    },
+    "Hybrid (v1 + v2)" : {
+
+    },
+    "Hybrid (v1 + v2) — most compatible" : {
+
+    },
+    "IP Blocklist" : {
+
+    },
+    "IPv4" : {
+
+    },
+    "IPv6" : {
+
+    },
+    "If the macOS firewall is on, allow Torrentia to accept incoming connections:" : {
+
+    },
+    "If the macOS firewall is on, it may ask whether Torrentia can accept incoming connections. Allowing it is recommended; declining keeps Torrentia in outgoing-only mode." : {
+
+    },
+    "If the macOS firewall is on: System Settings → Network → Firewall → Options…, then allow incoming connections for Torrentia." : {
+
+    },
+    "In Order (Sequential)" : {
+
+    },
+    "Include creation date" : {
+
+    },
+    "Include hidden files" : {
+
+    },
+    "Incoming" : {
+
+    },
+    "Incoming connection" : {
+
+    },
+    "Incoming connections aren’t working" : {
+
+    },
+    "Incoming connections observed on port %lld" : {
+
+    },
+    "Incoming peers" : {
+
+    },
+    "Incoming port" : {
+
+    },
+    "Info hash" : {
+
+    },
+    "Info hash v1" : {
+
+    },
+    "Info hash v2" : {
+
+    },
+    "Inspect torrents for risky content before adding" : {
+
+    },
+    "Inspector" : {
+
+    },
+    "Inspector section" : {
+
+    },
+    "Installer packages can modify your system. Open them only if you trust the source." : {
+
+    },
+    "Interested, but the peer is choking us" : {
+
+    },
+    "Interface Binding" : {
+
+    },
+    "Invalid regular expression" : {
+
+    },
+    "Items appear after the feed refreshes." : {
+
+    },
+    "Keep free" : {
+
+    },
+    "Keep transferring after the main window closes" : {
+
+    },
+    "Keychain error %d" : {
+
+    },
+    "Label" : {
+
+    },
+    "Label downloaded files with their origin for Gatekeeper" : {
+
+    },
+    "Labels" : {
+
+    },
+    "Larger than the maximum size" : {
+
+    },
+    "Last Activity" : {
+
+    },
+    "Last activity" : {
+
+    },
+    "Last checked %@" : {
+
+    },
+    "Leave empty to allow private and link-local addresses only." : {
+
+    },
+    "Less than %@ is free on the volume containing “%@”. Free up space, then resume." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Less than %1$@ is free on the volume containing “%2$@”. Free up space, then resume."
+          }
+        }
+      }
+    },
+    "Lets queued torrents start when active ones barely move." : {
+
+    },
+    "Library" : {
+
+    },
+    "Limits" : {
+
+    },
+    "Linux ISOs" : {
+
+    },
+    "Listening" : {
+
+    },
+    "Listening on port %lld; incoming reachability unconfirmed" : {
+
+    },
+    "Listening port" : {
+
+    },
+    "Load File…" : {
+
+    },
+    "Local Peer Discovery" : {
+
+    },
+    "Local listening test" : {
+
+    },
+    "Location" : {
+
+    },
+    "Look-alike or invisible characters" : {
+
+    },
+    "Low" : {
+
+    },
+    "Magnet" : {
+
+    },
+    "Magnet link" : {
+
+    },
+    "Magnet links or URLs" : {
+
+    },
+    "Maintenance" : {
+
+    },
+    "Malformed metadata" : {
+
+    },
+    "Manage Feeds…" : {
+
+    },
+    "Mapped %@ port %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mapped %1$@ port %2$@"
+          }
+        }
+      }
+    },
+    "Mark stalled after" : {
+
+    },
+    "Match" : {
+
+    },
+    "Max" : {
+
+    },
+    "Max connections" : {
+
+    },
+    "Maximum connections" : {
+
+    },
+    "Media" : {
+
+    },
+    "Memory-mapped files" : {
+
+    },
+    "Min" : {
+
+    },
+    "Minutes" : {
+
+    },
+    "Minutes without uploads" : {
+
+    },
+    "Misleading double extensions" : {
+
+    },
+    "Missing" : {
+
+    },
+    "Missing required word “%@”" : {
+
+    },
+    "Mode" : {
+
+    },
+    "More Filters" : {
+
+    },
+    "Move" : {
+
+    },
+    "Move %lld to Trash" : {
+
+    },
+    "Move Data" : {
+
+    },
+    "Move Data…" : {
+
+    },
+    "Move Down" : {
+
+    },
+    "Move Up" : {
+
+    },
+    "Move completed downloads to…" : {
+
+    },
+    "Move the downloaded data of %lld torrent(s) to a new folder. Transfers continue from the new location; existing files at the destination are kept." : {
+
+    },
+    "Move to" : {
+
+    },
+    "Move to Bottom" : {
+
+    },
+    "Move to Top" : {
+
+    },
+    "Move to Trash" : {
+
+    },
+    "Move…" : {
+
+    },
+    "Moving" : {
+
+    },
+    "Must contain" : {
+
+    },
+    "Must not contain" : {
+
+    },
+    "NAT-PMP" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name (optional)" : {
+
+    },
+    "Names mix alphabets or include zero-width characters, which can disguise a file’s real name." : {
+
+    },
+    "Names that need cleaning up" : {
+
+    },
+    "Network" : {
+
+    },
+    "Network Health" : {
+
+    },
+    "Network and Firewall" : {
+
+    },
+    "Network interface" : {
+
+    },
+    "Network problem" : {
+
+    },
+    "Network status" : {
+
+    },
+    "Never" : {
+
+    },
+    "New Label" : {
+
+    },
+    "New Label…" : {
+
+    },
+    "New Rule" : {
+
+    },
+    "New Smart Filter" : {
+
+    },
+    "New Smart Filter…" : {
+
+    },
+    "New password" : {
+
+    },
+    "Next %@" : {
+
+    },
+    "No Connected Peers" : {
+
+    },
+    "No Failures" : {
+
+    },
+    "No Items" : {
+
+    },
+    "No Matches" : {
+
+    },
+    "No Matching Settings" : {
+
+    },
+    "No Piece Information Yet" : {
+
+    },
+    "No Selection" : {
+
+    },
+    "No Torrents Yet" : {
+
+    },
+    "No Trackers" : {
+
+    },
+    "No ads, no sponsored search, no analytics, no tracking." : {
+
+    },
+    "No analytics or telemetry of any kind." : {
+
+    },
+    "No enabled rule matches any current item. Nothing would be added." : {
+
+    },
+    "No folder chosen" : {
+
+    },
+    "No folder chosen yet" : {
+
+    },
+    "No folder has been granted yet. Downloads go inside Torrentia’s sandbox container until you choose one." : {
+
+    },
+    "No global seeding limits are set." : {
+
+    },
+    "No magnet link or torrent URL recognised." : {
+
+    },
+    "No remote access yet." : {
+
+    },
+    "No torrent names, files, trackers or labels match “%@”." : {
+
+    },
+    "No torrent or magnet link in the item" : {
+
+    },
+    "No torrents match this filter right now." : {
+
+    },
+    "None" : {
+
+    },
+    "None seen yet" : {
+
+    },
+    "None yet" : {
+
+    },
+    "Normal" : {
+
+    },
+    "Normal Limits" : {
+
+    },
+    "Normal speeds" : {
+
+    },
+    "Not Now" : {
+
+    },
+    "Not contacted" : {
+
+    },
+    "Not enough space: %@ more is needed. Deselect some files or choose another disk." : {
+
+    },
+    "Not listening" : {
+
+    },
+    "Not queued" : {
+
+    },
+    "Not selected" : {
+
+    },
+    "Not set" : {
+
+    },
+    "Not tested — public address unknown" : {
+
+    },
+    "Not wanted (file skipped)" : {
+
+    },
+    "Note" : {
+
+    },
+    "Notes" : {
+
+    },
+    "Nothing" : {
+
+    },
+    "Nothing Here" : {
+
+    },
+    "Notices unavailable." : {
+
+    },
+    "Notifications" : {
+
+    },
+    "Notifications are off for Torrentia in System Settings." : {
+
+    },
+    "Notifications are turned off for Torrentia in System Settings. You can allow them there any time." : {
+
+    },
+    "Notify about errors" : {
+
+    },
+    "Notify when downloads complete" : {
+
+    },
+    "Off" : {
+
+    },
+    "Off by default. When on, it listens only on this Mac (loopback) unless you also allow the local network below. It is never exposed to the internet by router port mapping." : {
+
+    },
+    "On" : {
+
+    },
+    "On battery" : {
+
+    },
+    "On parole after a failed hash check" : {
+
+    },
+    "One per line. A blank line starts a new tier." : {
+
+    },
+    "One tracker per line. Separate tiers with a blank line; trackers in the same tier are tried in order." : {
+
+    },
+    "Only this section changes. Your torrents, labels and other settings are kept." : {
+
+    },
+    "Open" : {
+
+    },
+    "Open Network Settings" : {
+
+    },
+    "Open Notification Settings" : {
+
+    },
+    "Open RSS Feeds…" : {
+
+    },
+    "Open Torrent File…" : {
+
+    },
+    "Open Torrent…" : {
+
+    },
+    "Open a .torrent file, paste a magnet link, or drag either onto this window." : {
+
+    },
+    "Open a torrent file (⌘O)" : {
+
+    },
+    "Open with" : {
+
+    },
+    "Opened from Finder" : {
+
+    },
+    "Optimistic unchoke" : {
+
+    },
+    "Options" : {
+
+    },
+    "Or choose one (12+ characters)" : {
+
+    },
+    "Organize" : {
+
+    },
+    "Other devices on this network will be able to reach Torrentia’s sign-in page over HTTPS. Only people with your password or a pairing code can sign in. Torrentia never opens this port on your router." : {
+
+    },
+    "Outgoing connection" : {
+
+    },
+    "Overview" : {
+
+    },
+    "Pairing codes let a browser sign in once without the password. Credentials never appear in URLs." : {
+
+    },
+    "Partially selected" : {
+
+    },
+    "Password" : {
+
+    },
+    "Password (stored in the Keychain)" : {
+
+    },
+    "Paste" : {
+
+    },
+    "Paste one or more magnet links or HTTPS links to .torrent files, one per line." : {
+
+    },
+    "Paths try to leave the download folder" : {
+
+    },
+    "Pattern type" : {
+
+    },
+    "Pause" : {
+
+    },
+    "Pause All" : {
+
+    },
+    "Pause all transfers" : {
+
+    },
+    "Pause downloads when disk space runs low" : {
+
+    },
+    "Pause selected torrents (⌘.)" : {
+
+    },
+    "Pause torrent" : {
+
+    },
+    "Pause transfers on battery" : {
+
+    },
+    "Paused" : {
+
+    },
+    "Paused by your bandwidth schedule." : {
+
+    },
+    "Paused while on battery power." : {
+
+    },
+    "Pauses all transfers when the chosen interface disappears, and resumes when it returns." : {
+
+    },
+    "Peer Discovery" : {
+
+    },
+    "Peer Exchange (PEX)" : {
+
+    },
+    "Peer is interested; we’re choking it" : {
+
+    },
+    "Peers" : {
+
+    },
+    "Peers %@" : {
+
+    },
+    "Peers appear here as Torrentia connects to them." : {
+
+    },
+    "Peers are connecting in" : {
+
+    },
+    "Peers can likely reach you" : {
+
+    },
+    "Peers have connected in" : {
+
+    },
+    "Peers have connected to Torrentia from outside, so your port is reachable right now." : {
+
+    },
+    "Per torrent" : {
+
+    },
+    "Pick a new random port at each launch" : {
+
+    },
+    "Piece map" : {
+
+    },
+    "Piece size" : {
+
+    },
+    "Pieces" : {
+
+    },
+    "Pieces appear once the torrent’s metadata is known." : {
+
+    },
+    "Plain HTTP links aren’t allowed; use HTTPS." : {
+
+    },
+    "Play" : {
+
+    },
+    "Playback position" : {
+
+    },
+    "Playing" : {
+
+    },
+    "Port" : {
+
+    },
+    "Port %@" : {
+
+    },
+    "Position" : {
+
+    },
+    "Power" : {
+
+    },
+    "Power and Heat" : {
+
+    },
+    "Pre-allocate disk space" : {
+
+    },
+    "Prefer encrypted connections" : {
+
+    },
+    "Preparing…" : {
+
+    },
+    "Prevent idle sleep while downloading" : {
+
+    },
+    "Preview" : {
+
+    },
+    "Preview While Downloading" : {
+
+    },
+    "Preview a rule before enabling it, and use Dry Run to see what all rules would add. Already-downloaded episodes are skipped." : {
+
+    },
+    "Preview file" : {
+
+    },
+    "Priority" : {
+
+    },
+    "Priority: %@" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Privacy & Security" : {
+
+    },
+    "Private" : {
+
+    },
+    "Private (DHT, PEX and LSD off)" : {
+
+    },
+    "Private torrent" : {
+
+    },
+    "Private torrents need a tracker." : {
+
+    },
+    "Problem writing “%@”" : {
+
+    },
+    "Progress" : {
+
+    },
+    "Progress (%)" : {
+
+    },
+    "Protocol" : {
+
+    },
+    "Protocol encryption can get past simple traffic shaping. It doesn’t hide what you download from peers or make you anonymous." : {
+
+    },
+    "Protocol encryption preferred (it hides traffic from simple shaping — it doesn’t make you anonymous)." : {
+
+    },
+    "Protocols" : {
+
+    },
+    "Proxy" : {
+
+    },
+    "Public" : {
+
+    },
+    "Public address" : {
+
+    },
+    "Qualities" : {
+
+    },
+    "Quality isn’t one of %@" : {
+
+    },
+    "Queue" : {
+
+    },
+    "Queue Position" : {
+
+    },
+    "Queued" : {
+
+    },
+    "Quick Look" : {
+
+    },
+    "Quit Torrentia" : {
+
+    },
+    "RSS" : {
+
+    },
+    "RSS & Automation" : {
+
+    },
+    "RSS Feeds" : {
+
+    },
+    "RSS and Automation" : {
+
+    },
+    "RSS: %@" : {
+
+    },
+    "RSS: added a torrent" : {
+
+    },
+    "Random" : {
+
+    },
+    "Range" : {
+
+    },
+    "Rarest First (Default)" : {
+
+    },
+    "Ratio" : {
+
+    },
+    "Reachability unconfirmed" : {
+
+    },
+    "Reached Torrentia" : {
+
+    },
+    "Ready" : {
+
+    },
+    "Reannounce" : {
+
+    },
+    "Recently Added" : {
+
+    },
+    "Reconnect the drive; nothing was deleted." : {
+
+    },
+    "Recovered saved data" : {
+
+    },
+    "Reduce background work in Low Power Mode" : {
+
+    },
+    "Reduce hashing under heavy thermal pressure" : {
+
+    },
+    "Reduce identifying information" : {
+
+    },
+    "Refresh" : {
+
+    },
+    "Refresh All" : {
+
+    },
+    "Refresh Failures" : {
+
+    },
+    "Refresh RSS feeds and run download rules" : {
+
+    },
+    "Regular expression" : {
+
+    },
+    "Remember this folder for the label" : {
+
+    },
+    "Remote Access" : {
+
+    },
+    "Remote Access On" : {
+
+    },
+    "Remote Access is off by default. When enabled it listens only on this Mac unless you separately allow the local network, which requires HTTPS." : {
+
+    },
+    "Remote Access off." : {
+
+    },
+    "Remote access is turned off." : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove %lld torrents and move their data to the Trash?" : {
+
+    },
+    "Remove %lld torrents from Torrentia?" : {
+
+    },
+    "Remove All Labels" : {
+
+    },
+    "Remove Feed" : {
+
+    },
+    "Remove and Move Data to Trash…" : {
+
+    },
+    "Remove condition" : {
+
+    },
+    "Remove from Torrentia…" : {
+
+    },
+    "Remove rule" : {
+
+    },
+    "Remove selected torrents (⌘⌫). Hold the menu for removing downloaded data too." : {
+
+    },
+    "Remove torrent (keep files)" : {
+
+    },
+    "Remove “%@” and move its data to the Trash?" : {
+
+    },
+    "Remove “%@” from Torrentia?" : {
+
+    },
+    "Removed feed" : {
+
+    },
+    "Removing a torrent together with its data always asks first." : {
+
+    },
+    "Rename" : {
+
+    },
+    "Rename File" : {
+
+    },
+    "Rename…" : {
+
+    },
+    "Require encryption" : {
+
+    },
+    "Requires HTTPS with a certificate generated on this Mac. macOS may ask for Local Network access." : {
+
+    },
+    "Requires authentication" : {
+
+    },
+    "Reserves the full size up front. Slower to start and uses space immediately; off by default." : {
+
+    },
+    "Resolve host names through the proxy" : {
+
+    },
+    "Restore %@ settings to their defaults?" : {
+
+    },
+    "Restore Defaults" : {
+
+    },
+    "Restore Defaults…" : {
+
+    },
+    "Restore defaults for %@ only" : {
+
+    },
+    "Resume" : {
+
+    },
+    "Resume transfers from the previous session" : {
+
+    },
+    "Reveal" : {
+
+    },
+    "Reveal in Finder" : {
+
+    },
+    "Review files before adding torrent files" : {
+
+    },
+    "Review options before adding magnet links" : {
+
+    },
+    "Review “%@”" : {
+
+    },
+    "Right-to-left override characters can make “exe.mp4” look like “4pm.exe”. They’re removed from file names on disk." : {
+
+    },
+    "Router" : {
+
+    },
+    "Row Density" : {
+
+    },
+    "Row density" : {
+
+    },
+    "Rule" : {
+
+    },
+    "Rule name" : {
+
+    },
+    "Rule: %@" : {
+
+    },
+    "Rules use this Mac’s time zone. The most restrictive matching rule wins." : {
+
+    },
+    "Run a script from the Application Scripts folder" : {
+
+    },
+    "Run scripts when torrents change?" : {
+
+    },
+    "Run when a torrent is %@" : {
+
+    },
+    "Runs even when the queue is full." : {
+
+    },
+    "Runs in the App Sandbox. It only touches folders you choose." : {
+
+    },
+    "Save" : {
+
+    },
+    "Save Rule" : {
+
+    },
+    "Save Seeding Limits" : {
+
+    },
+    "Save Torrent…" : {
+
+    },
+    "Save downloads to" : {
+
+    },
+    "Save to" : {
+
+    },
+    "Saved state for this torrent was damaged and has been preserved for diagnosis. Add the torrent again to resume it; downloaded data was not touched." : {
+
+    },
+    "Schedule" : {
+
+    },
+    "Script" : {
+
+    },
+    "Scripts" : {
+
+    },
+    "Scripts can run commands on your Mac when opened. Torrentia never runs downloaded files." : {
+
+    },
+    "Scripts run with your permissions outside Torrentia’s sandbox. Only enable this for scripts you wrote or trust. Torrent names are passed as data, never as commands." : {
+
+    },
+    "Search files" : {
+
+    },
+    "Search matches names, file names, tracker hosts, labels, hashes and locations. Narrow a term with label:, tracker:, hash:, file: or path:." : {
+
+    },
+    "Search names, files, trackers, labels" : {
+
+    },
+    "Search settings" : {
+
+    },
+    "Security Center" : {
+
+    },
+    "Security review: %lld note(s)" : {
+
+    },
+    "Seeding" : {
+
+    },
+    "Seeding Limits" : {
+
+    },
+    "Seeding for" : {
+
+    },
+    "Seeding limits stop a torrent after a ratio, a seeding time or a period without uploads." : {
+
+    },
+    "Seeds %@" : {
+
+    },
+    "Seeds at once" : {
+
+    },
+    "Seen since launch" : {
+
+    },
+    "Select All" : {
+
+    },
+    "Select None" : {
+
+    },
+    "Select a torrent to see details in the inspector (⌥⌘I): overview, activity, files, peers, trackers, pieces and per-torrent options." : {
+
+    },
+    "Select a torrent to see its details." : {
+
+    },
+    "Selected" : {
+
+    },
+    "Session Activity" : {
+
+    },
+    "Session speed" : {
+
+    },
+    "Session speeds. Click to change limits." : {
+
+    },
+    "Set" : {
+
+    },
+    "Set (stored as a hash in the Keychain)" : {
+
+    },
+    "Set Up RSS…" : {
+
+    },
+    "Set normal and alternative limits in Settings › Bandwidth. Switch to alternative speeds from the toolbar, the status bar or ⇧⌘T." : {
+
+    },
+    "Set priority for selected" : {
+
+    },
+    "Show" : {
+
+    },
+    "Show All Torrents" : {
+
+    },
+    "Show Inspector" : {
+
+    },
+    "Show Logs Folder" : {
+
+    },
+    "Show Preserved File" : {
+
+    },
+    "Show Scripts Folder" : {
+
+    },
+    "Show Torrentia" : {
+
+    },
+    "Show Torrentia in the menu bar" : {
+
+    },
+    "Show or hide the inspector (⌥⌘I)" : {
+
+    },
+    "Show what the enabled rules would add right now, without adding anything" : {
+
+    },
+    "Shown once. Torrentia stores only a salted hash in the Keychain." : {
+
+    },
+    "Sign Out" : {
+
+    },
+    "Sign Out Everywhere" : {
+
+    },
+    "Sign in with the password shown once in Settings, or a single-use pairing code. Credentials never appear in URLs. Every sign-in and command is logged." : {
+
+    },
+    "Sign-In" : {
+
+    },
+    "Sign-ins expire after" : {
+
+    },
+    "Signed-In Browsers" : {
+
+    },
+    "Single use, expires %@" : {
+
+    },
+    "Size" : {
+
+    },
+    "Size (MB)" : {
+
+    },
+    "Size (MiB)" : {
+
+    },
+    "Size unknown; size limits not applied" : {
+
+    },
+    "Skip All" : {
+
+    },
+    "Skip episodes already downloaded" : {
+
+    },
+    "Smaller than the minimum size" : {
+
+    },
+    "Smart Filter" : {
+
+    },
+    "Smart Filters" : {
+
+    },
+    "Snubbed (no data for a while)" : {
+
+    },
+    "Some file paths contain “..” components. Torrentia removes them so every file stays inside the destination you choose." : {
+
+    },
+    "Some files start with a dot and won’t appear in Finder by default." : {
+
+    },
+    "Some names contain control characters, reserved words, or invalid characters and will be adjusted on disk." : {
+
+    },
+    "Some paths start at the root of a disk. Torrentia rewrites them relative to the destination." : {
+
+    },
+    "Source" : {
+
+    },
+    "Source (for private trackers)" : {
+
+    },
+    "Speed" : {
+
+    },
+    "Speed Limits" : {
+
+    },
+    "Speed history chart" : {
+
+    },
+    "Speed limits can’t be negative." : {
+
+    },
+    "Speeds" : {
+
+    },
+    "Speeds, Queue and Schedules" : {
+
+    },
+    "Stable" : {
+
+    },
+    "Stalled" : {
+
+    },
+    "Stalled Downloads" : {
+
+    },
+    "Stalled torrents appear under Stalled in the sidebar." : {
+
+    },
+    "Start" : {
+
+    },
+    "Start All" : {
+
+    },
+    "Start Using Torrentia" : {
+
+    },
+    "Start normally" : {
+
+    },
+    "Start seeding after saving" : {
+
+    },
+    "Start selected torrents (⌘R)" : {
+
+    },
+    "Starting the transfer engine…" : {
+
+    },
+    "Status" : {
+
+    },
+    "Stay informed, quietly" : {
+
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Stop after seeding for" : {
+
+    },
+    "Stop at ratio" : {
+
+    },
+    "Stop seeding" : {
+
+    },
+    "Stop when idle for" : {
+
+    },
+    "Swarm" : {
+
+    },
+    "Switch quickly from the toolbar, the status bar or ⇧⌘T. Schedules and battery rules can switch them automatically." : {
+
+    },
+    "Switch to alternative speed limits (⇧⌘T)" : {
+
+    },
+    "Symbol" : {
+
+    },
+    "Symbolic links can point outside the torrent. libtorrent confines them to the torrent’s folder." : {
+
+    },
+    "TCP" : {
+
+    },
+    "Test Port" : {
+
+    },
+    "Test…" : {
+
+    },
+    "Text" : {
+
+    },
+    "That doesn’t look like a magnet link or torrent URL." : {
+
+    },
+    "That feed is already in your list." : {
+
+    },
+    "That isn’t a valid URL." : {
+
+    },
+    "The Transfer Engine Couldn’t Start" : {
+
+    },
+    "The bandwidth schedule can switch to alternative speeds or pause transfers on chosen days and times." : {
+
+    },
+    "The blocklist didn’t contain any usable rules." : {
+
+    },
+    "The blocklist is larger than 200 MB." : {
+
+    },
+    "The compressed blocklist couldn’t be read." : {
+
+    },
+    "The disk is full" : {
+
+    },
+    "The drive for “%@” is unavailable" : {
+
+    },
+    "The feed couldn’t be read: %@" : {
+
+    },
+    "The feed is larger than 16 MB." : {
+
+    },
+    "The file list appears once peers send this torrent’s metadata." : {
+
+    },
+    "The files are moved to the Trash, so you can restore them until you empty it." : {
+
+    },
+    "The folder “%@” can’t be found. It may be on a disconnected drive." : {
+
+    },
+    "The incoming port must be between 1024 and 65535." : {
+
+    },
+    "The magnet link couldn’t be read: %@" : {
+
+    },
+    "The magnet link doesn’t contain a BitTorrent info hash." : {
+
+    },
+    "The magnet link is too long to be valid." : {
+
+    },
+    "The magnet link’s info hash is malformed." : {
+
+    },
+    "The minimum size is larger than the maximum size." : {
+
+    },
+    "The password couldn’t be processed." : {
+
+    },
+    "The password must be at least %lld characters long." : {
+
+    },
+    "The password must be at most %lld characters long." : {
+
+    },
+    "The pattern is too long." : {
+
+    },
+    "The queue limits how many torrents download or seed at once. Force Start (⌥⌘R) bypasses it for one torrent." : {
+
+    },
+    "The regular expression isn’t valid." : {
+
+    },
+    "The remote server couldn’t listen on its port: %@" : {
+
+    },
+    "The response isn’t an RSS or Atom feed." : {
+
+    },
+    "The saved credential can’t be read by this copy of Torrentia. Create a new one to continue." : {
+
+    },
+    "The selection doesn’t contain a magnet link or torrent URL." : {
+
+    },
+    "The server responded with HTTP %lld." : {
+
+    },
+    "The sidebar filters by state. Labels, bandwidth groups, trackers and smart filters appear below. Drag torrents onto a label to apply it." : {
+
+    },
+    "The torrent asks for some files to be executable." : {
+
+    },
+    "The torrent couldn’t be downloaded from %@." : {
+
+    },
+    "The torrent couldn’t be read: %@" : {
+
+    },
+    "The torrent is no longer in your library." : {
+
+    },
+    "The transfer engine isn’t running." : {
+
+    },
+    "Then" : {
+
+    },
+    "These %lld item(s) would be added now. Nothing has been added." : {
+
+    },
+    "These can’t run on macOS directly, but may be unwanted." : {
+
+    },
+    "Third-Party Notices" : {
+
+    },
+    "This build has no update feed. Updates will be available once Torrentia is distributed with a signed feed." : {
+
+    },
+    "This file’s format can’t be streamed before it finishes downloading. Open it with Quick Look or your default app once it’s complete." : {
+
+    },
+    "This isn’t a magnet link. Magnet links start with “magnet:?”." : {
+
+    },
+    "This torrent finds peers through DHT and peer exchange." : {
+
+    },
+    "This torrent has %lld files. Very large file counts can slow Finder and backups." : {
+
+    },
+    "This torrent is already in your library." : {
+
+    },
+    "Through your router" : {
+
+    },
+    "Tier %lld" : {
+
+    },
+    "Time" : {
+
+    },
+    "Time Left" : {
+
+    },
+    "Time Remaining" : {
+
+    },
+    "Time left" : {
+
+    },
+    "Title doesn’t match the pattern" : {
+
+    },
+    "Title matches the pattern" : {
+
+    },
+    "Title pattern" : {
+
+    },
+    "Top" : {
+
+    },
+    "Torrent" : {
+
+    },
+    "Torrent links must use HTTPS. Duplicates are detected before adding, even across v1 and v2 hashes." : {
+
+    },
+    "Torrent links must use HTTPS. Torrentia doesn’t download torrents over unencrypted connections." : {
+
+    },
+    "Torrentia" : {
+
+    },
+    "Torrentia Help" : {
+
+    },
+    "Torrentia Window" : {
+
+    },
+    "Torrentia can let you know when a download finishes or needs attention. macOS will ask for permission only if you turn one of these on." : {
+
+    },
+    "Torrentia can’t reach your download folder. It may be on a disconnected drive, or access was removed. New downloads go to Torrentia’s own folder until you choose one again." : {
+
+    },
+    "Torrentia can’t write here. Choose the folder again to grant access." : {
+
+    },
+    "Torrentia can’t write to the download folder" : {
+
+    },
+    "Torrentia couldn’t read “%@” or its backup, so it started with defaults for that data. Nothing was deleted: the unreadable files were moved aside for diagnosis." : {
+
+    },
+    "Torrentia doesn’t have permission for that folder yet." : {
+
+    },
+    "Torrentia downloads and shares files with BitTorrent. Open a .torrent file (⌘O), paste a magnet link (⌘L), or drag either onto the window or the Dock icon." : {
+
+    },
+    "Torrentia downloads using outgoing connections, so it works right away. Accepting incoming connections lets more peers find you, which usually means faster, healthier transfers." : {
+
+    },
+    "Torrentia found a damaged “%@” and restored the most recent good copy. The damaged file was kept for diagnosis." : {
+
+    },
+    "Torrentia inspects torrents before adding them and flags executables, scripts, installers, double extensions, look-alike characters, hidden files and unsafe paths." : {
+
+    },
+    "Torrentia is downloading" : {
+
+    },
+    "Torrentia is free software under the BSD 3-Clause License. It contains no advertising, analytics or tracking." : {
+
+    },
+    "Torrentia is listening, but it can’t confirm that peers on the internet can reach it. Downloads still work using outgoing connections." : {
+
+    },
+    "Torrentia isn’t accepting connections on port %lld on this Mac. Another app may be using it; try a different port." : {
+
+    },
+    "Torrentia never opens or runs downloaded files on its own." : {
+
+    },
+    "Torrentia never opens the Remote Access port on your router." : {
+
+    },
+    "Torrentia never runs downloaded files." : {
+
+    },
+    "Torrentia never turns the firewall off or changes it for you, and you don’t need to weaken any global security setting." : {
+
+    },
+    "Torrentia no longer has permission to use “%@”. Choose the folder again to restore access." : {
+
+    },
+    "Torrentia only accesses folders you choose. Pick where new downloads should go; you can change it any time in Settings." : {
+
+    },
+    "Torrentia starts with private, conservative defaults. Change any of them in Settings." : {
+
+    },
+    "Torrentia verifies that downloaded pieces match the torrent’s hashes, but it can’t tell whether the content itself is benign. Only open files from sources you trust." : {
+
+    },
+    "Torrentia will run “%@” with arguments: <event> <torrent id>. Details (name, folder, size, labels) arrive as JSON on standard input — never on the command line and never through a shell." : {
+
+    },
+    "Torrentia works with outgoing connections alone. Accepting incoming connections lets more peers reach you." : {
+
+    },
+    "Torrentia’s own folder (limited)" : {
+
+    },
+    "Torrents" : {
+
+    },
+    "Torrents in a group share its limit. Assign groups from the torrent’s context menu or the Options inspector." : {
+
+    },
+    "Total active" : {
+
+    },
+    "Total size" : {
+
+    },
+    "Tracker" : {
+
+    },
+    "Tracker exchange" : {
+
+    },
+    "Tracker reports" : {
+
+    },
+    "Trackers" : {
+
+    },
+    "Transfer" : {
+
+    },
+    "Transfer normally" : {
+
+    },
+    "Transfers paused" : {
+
+    },
+    "Troubleshooting" : {
+
+    },
+    "Turning either on lets macOS ask for Local Network access. It lets Torrentia talk to peers and your router on this network — it doesn’t give any device access to your files. Both stay off unless you turn them on." : {
+
+    },
+    "UPnP" : {
+
+    },
+    "UPnP and NAT-PMP" : {
+
+    },
+    "UPnP and NAT-PMP ask your router to forward the port. Behind carrier-grade NAT no Mac setting can open it." : {
+
+    },
+    "Unavailable" : {
+
+    },
+    "Unavailable — no connected peer has it" : {
+
+    },
+    "Unknown" : {
+
+    },
+    "Unknown client" : {
+
+    },
+    "Unknown error" : {
+
+    },
+    "Unknown until metadata arrives" : {
+
+    },
+    "Unlimited" : {
+
+    },
+    "Until" : {
+
+    },
+    "Until you choose, downloads go to Torrentia’s own folder inside its container." : {
+
+    },
+    "Untitled item" : {
+
+    },
+    "Untitled rule" : {
+
+    },
+    "Unusually many files" : {
+
+    },
+    "Up" : {
+
+    },
+    "Update Now" : {
+
+    },
+    "Updated %@" : {
+
+    },
+    "Updates" : {
+
+    },
+    "Updates are disabled while UI tests run." : {
+
+    },
+    "Updates are verified with an EdDSA signature and Apple’s Developer ID checks before they install." : {
+
+    },
+    "Updates: this build has no update feed configured, so update checks are unavailable until Torrentia is distributed with one." : {
+
+    },
+    "Upload" : {
+
+    },
+    "Upload (KiB/s)" : {
+
+    },
+    "Upload Speed" : {
+
+    },
+    "Upload limit" : {
+
+    },
+    "Upload slots" : {
+
+    },
+    "Upload slots per torrent" : {
+
+    },
+    "Uploaded" : {
+
+    },
+    "Uploaded this session" : {
+
+    },
+    "Uploading to this peer" : {
+
+    },
+    "Use a bandwidth schedule" : {
+
+    },
+    "Use alternative speeds" : {
+
+    },
+    "Use alternative speeds now" : {
+
+    },
+    "Use alternative speeds on battery" : {
+
+    },
+    "Use an IP blocklist" : {
+
+    },
+    "Use custom limits for this torrent" : {
+
+    },
+    "Use for peer connections" : {
+
+    },
+    "Use for trackers" : {
+
+    },
+    "Useful for previewing media; slightly less efficient for the swarm." : {
+
+    },
+    "Username" : {
+
+    },
+    "Uses the local network; macOS may ask for Local Network access." : {
+
+    },
+    "Uses the narrowest macOS power assertion and releases it as soon as nothing is downloading. The display can still sleep." : {
+
+    },
+    "VPN-only mode" : {
+
+    },
+    "VPN-only mode: the selected network interface is unavailable." : {
+
+    },
+    "Verify" : {
+
+    },
+    "Verify Local Data" : {
+
+    },
+    "Verifying" : {
+
+    },
+    "Verifying %@" : {
+
+    },
+    "Version" : {
+
+    },
+    "Version %@" : {
+
+    },
+    "Waiting for Metadata" : {
+
+    },
+    "Waiting for metadata" : {
+
+    },
+    "Waiting for pieces %lld–%lld from peers…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Waiting for pieces %1$lld–%2$lld from peers…"
+          }
+        }
+      }
+    },
+    "Waiting for the router…" : {
+
+    },
+    "Warning" : {
+
+    },
+    "Wasted" : {
+
+    },
+    "Watched Folder" : {
+
+    },
+    "Watched folder" : {
+
+    },
+    "Web Seeds" : {
+
+    },
+    "Web seed" : {
+
+    },
+    "Web seeds" : {
+
+    },
+    "Welcome to Torrentia" : {
+
+    },
+    "When Added" : {
+
+    },
+    "When Matched" : {
+
+    },
+    "When a Download Completes" : {
+
+    },
+    "When a download completes" : {
+
+    },
+    "When a torrent stops with an error" : {
+
+    },
+    "When an RSS rule adds a torrent" : {
+
+    },
+    "Where should downloads go?" : {
+
+    },
+    "Where should this rule save downloads?" : {
+
+    },
+    "Wildcard (* and ?)" : {
+
+    },
+    "Will be saved as “%@”." : {
+
+    },
+    "Will download" : {
+
+    },
+    "Work" : {
+
+    },
+    "Working" : {
+
+    },
+    "Write buffer" : {
+
+    },
+    "You can choose files later in the Files inspector. Torrentia checks them for risky content when they arrive." : {
+
+    },
+    "You can skip this. Downloads will still work, and you can choose a folder later in Settings › Downloads." : {
+
+    },
+    "Your browser will warn that the certificate is self-signed. Compare this fingerprint before trusting it." : {
+
+    },
+    "Your router mapped the port, but no peer has connected in yet. If your provider uses carrier-grade NAT, incoming connections may still be blocked." : {
+
+    },
+    "Your torrents and downloaded data are untouched. Try quitting and reopening Torrentia; if it persists, export diagnostics from the File menu." : {
+
+    },
+    "You’re ready" : {
+
+    },
+    "contains" : {
+
+    },
+    "doesn’t contain" : {
+
+    },
+    "is" : {
+
+    },
+    "is greater than" : {
+
+    },
+    "is less than" : {
+
+    },
+    "kB/s" : {
+
+    },
+    "leechers" : {
+
+    },
+    "macOS asks for permission the first time you turn one of these on." : {
+
+    },
+    "macOS keeps apps out of your folders unless you choose one for them. Pick a download folder and Torrentia will remember it — nothing else on your Mac is visible to it." : {
+
+    },
+    "no data for a while" : {
+
+    },
+    "ratio %@" : {
+
+    },
+    "reached its ratio limit" : {
+
+    },
+    "reached its seeding time limit" : {
+
+    },
+    "seeds" : {
+
+    },
+    "v1 only" : {
+
+    },
+    "v2 hash" : {
+
+    },
+    "v2 only" : {
+
+    },
+    "was idle for too long" : {
+
+    },
+    "word, word" : {
+
+    },
+    "µTP" : {
+
+    },
+    "µTP transport" : {
+
+    },
+    "–" : {
+
+    },
+    "“%@” couldn’t be added." : {
+
+    },
+    "“%@” couldn’t be read." : {
+
+    },
+    "“%@” is already in Torrentia, so it wasn’t added again." : {
+
+    },
+    "“%@” is still on disk. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” is still on disk. %2$@"
+          }
+        }
+      }
+    },
+    "“%@” isn’t a valid torrent file." : {
+
+    },
+    "“%@” stopped with an error" : {
+
+    },
+    "“%@” was disconnected" : {
+
+    },
+    "“%@” was stopped because there’s no space left. Free up space, then resume it." : {
+
+    },
+    "…and %lld more" : {
+
+    },
+    "…below" : {
+
+    },
+    "↑ %@" : {
+
+    },
+    "↓ %@" : {
+
+    },
+    "↓ %@   ↑ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "↓ %1$@   ↑ %2$@"
+          }
+        }
+      }
+    },
+    "↓ %@  ↑ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "↓ %1$@  ↑ %2$@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
