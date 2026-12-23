@@ -113,10 +113,10 @@ Pick the **Torrentia** scheme, choose your own team under Signing & Capabilities
 
 ## More free Mac apps from Macloving
 
-- [BrowserPick](https://macloving.app/apps/browserpick): The right browser for every link.
-- [Clonewell](https://macloving.app/apps/clonewell): Keeps a complete, verified copy of your Mac on another disk, up to date on a schedule and simple to restore.
-- [Crossmount](https://macloving.app/apps/crossmount): Read and write Windows and Linux disks on your Mac, right in Finder.
-- [Edgehop](https://macloving.app/apps/edgehop): Use one keyboard and mouse for your Mac and the PC beside it, moving the pointer across the shared screen edge.
+- [BrowserPick](https://github.com/maclovingapp-org/BrowserPick): The right browser for every link.
+- [Clonewell](https://github.com/maclovingapp-org/Clonewell): Keeps a complete, verified copy of your Mac on another disk, up to date on a schedule and simple to restore.
+- [Crossmount](https://github.com/maclovingapp-org/Crossmount): Read and write Windows and Linux disks on your Mac, right in Finder.
+- [Edgehop](https://github.com/maclovingapp-org/Edgehop): Use one keyboard and mouse for your Mac and the PC beside it, moving the pointer across the shared screen edge.
 
 See [all apps](https://macloving.app/apps).
 
