@@ -15,8 +15,8 @@ public struct AppVersion: Sendable, Equatable, CustomStringConvertible {
     /// "1.2.3 (45)"
     public var description: String { "\(marketing) (\(build))" }
 
-    public static let engineDescription = "libtorrent-rasterbar 2.1.2"
-    public static let engineCommit = "6da363d2994f17c0b3c0450d124cf73a31a73847"
+    public static let engineDescription = "libtorrent-rasterbar 2.1.3"
+    public static let engineCommit = "87b77c039e98200e0e7625ddc5bdc55b44c7f2c1"
 }
 
 /// A semantic version (MAJOR.MINOR.PATCH with optional pre-release suffix).

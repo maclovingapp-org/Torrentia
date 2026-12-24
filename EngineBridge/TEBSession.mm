@@ -793,6 +793,13 @@ lt::status_flags_t const kListStatusFlags = lt::torrent_handle::query_name | lt:
     return result;
 }
 
+- (NSString *)pathOfFile:(NSInteger)fileIndex torrent:(NSString *)torrentID {
+    TEB_HANDLE_OR(nil)
+    std::shared_ptr<lt::torrent_info const> ti = h.torrent_file();
+    if (!ti || fileIndex < 0 || fileIndex >= ti->num_files()) return nil;
+    return str(h.get_renamed_files().file_path(ti->layout(), lt::file_index_t(static_cast<int>(fileIndex))));
+}
+
 - (void)setFilePriorities:(NSArray<NSNumber *> *)priorities torrent:(NSString *)torrentID {
     TEB_HANDLE_OR()
     std::vector<lt::download_priority_t> v;
@@ -813,6 +820,8 @@ lt::status_flags_t const kListStatusFlags = lt::torrent_handle::query_name | lt:
 
 - (void)renameFile:(NSInteger)fileIndex to:(NSString *)newRelativePath torrent:(NSString *)torrentID {
     TEB_HANDLE_OR()
+    std::shared_ptr<lt::torrent_info const> ti = h.torrent_file();
+    if (!ti || fileIndex < 0 || fileIndex >= ti->num_files()) return;   // libtorrent doesn't check
     h.rename_file(lt::file_index_t(static_cast<int>(fileIndex)), cxx(newRelativePath));
 }
 

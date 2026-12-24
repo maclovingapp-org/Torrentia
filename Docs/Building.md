@@ -35,8 +35,8 @@ builds on other Macs.
 script/build_dependencies.sh
 ```
 
-Downloads and verifies (SHA-256, `Vendor/checksums`) Boost 1.92.0 headers, OpenSSL 3.5.8 and
-libtorrent-rasterbar **2.1.2** (tag `v2.1.2`, commit `6da363d2994f17c0b3c0450d124cf73a31a73847`),
+Downloads and verifies (SHA-256, `Vendor/checksums`) Boost 1.92.0 headers, OpenSSL 3.5.10 and
+libtorrent-rasterbar **2.1.3** (tag `v2.1.3`, commit `87b77c039e98200e0e7625ddc5bdc55b44c7f2c1`),
 then builds static arm64 libraries into `Vendor/out/`. A stamp file makes re-runs no-ops; delete
 `Vendor/out` to force a rebuild. Takes 5–15 minutes on first run.
 

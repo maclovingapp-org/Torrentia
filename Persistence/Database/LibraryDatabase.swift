@@ -275,7 +275,10 @@ public actor LibraryDatabase {
         try? c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         guard c.integrityCheck() else { return }
         let tmp = url.deletingLastPathComponent().appendingPathComponent(".library-backup-\(UUID().uuidString)")
-        try c.backup(to: tmp)
+        do { try c.backup(to: tmp) } catch {
+            try? FileManager.default.removeItem(at: tmp)
+            throw error
+        }
         if FileManager.default.fileExists(atPath: backupURL.path) {
             _ = try FileManager.default.replaceItemAt(backupURL, withItemAt: tmp)
         } else {

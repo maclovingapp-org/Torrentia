@@ -4,8 +4,8 @@
 
 | Component | Version | Source |
 | --- | --- | --- |
-| libtorrent-rasterbar | 2.1.2, tag `v2.1.2`, commit `6da363d2994f17c0b3c0450d124cf73a31a73847` | github.com/arvidn/libtorrent (git clone of the tag, commit verified) |
-| OpenSSL | 3.5.8 (LTS) | openssl.org tarball, SHA-256 in `Vendor/checksums` |
+| libtorrent-rasterbar | 2.1.3, tag `v2.1.3`, commit `87b77c039e98200e0e7625ddc5bdc55b44c7f2c1` | github.com/arvidn/libtorrent (git clone of the tag, commit verified) |
+| OpenSSL | 3.5.10 (LTS) | openssl.org tarball, SHA-256 in `Vendor/checksums` |
 | Boost | 1.92.0 (headers + Boost.System header-only) | archives.boost.io, SHA-256 in `Vendor/checksums` |
 
 `script/build_dependencies.sh` is the only place these versions are set. The app reads the engine
@@ -56,7 +56,7 @@ Key behaviours:
 
 `EngineSettingsMapper` translates the user-facing `EngineConfiguration` into libtorrent
 `settings_pack` names. The peer ID prefix is `-TA<major><minor><patch>0-` and the user agent
-`Torrentia/x.y.z libtorrent/2.1.2`. `localFixtureMode` (tests, `--allow-local-fixtures`) disables
+`Torrentia/x.y.z libtorrent/2.1.3`. `localFixtureMode` (tests, `--allow-local-fixtures`) disables
 SSRF mitigation and shortens reconnect timers so loopback swarms work; it is never on for users.
 
 ## Updating libtorrent

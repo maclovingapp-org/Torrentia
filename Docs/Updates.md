@@ -1,6 +1,6 @@
 # Updates (Sparkle 2)
 
-Torrentia embeds Sparkle **2.10.0** (Swift Package, exact version) and updates from
+Torrentia embeds Sparkle **2.11.1** (Swift Package, exact version) and updates from
 **macloving.app**, where it is released.
 
 ## What is configured

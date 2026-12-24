@@ -54,8 +54,13 @@ final class AutomationController {
         guard app.settings.watchedFolderEnabled, let key = app.settings.watchedFolderBookmark,
               let folder = try? await app.bookmarks.access(key) else { return }
         let fm = FileManager.default
-        guard let items = try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) else { return }
-        let torrents = items.filter { $0.pathExtension.lowercased() == "torrent" }
+        guard let items = try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey], options: [.skipsHiddenFiles]) else { return }
+        // A file that is still being copied in is left for the next check.
+        let torrents = items.filter { url in
+            guard url.pathExtension.lowercased() == "torrent",
+                  let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey]), (values.fileSize ?? 0) > 0 else { return false }
+            return abs(values.contentModificationDate?.timeIntervalSinceNow ?? -60) > 3
+        }
         guard !torrents.isEmpty else { return }
         let added = folder.appendingPathComponent("Added", isDirectory: true)
         try? fm.createDirectory(at: added, withIntermediateDirectories: true)
@@ -348,7 +353,7 @@ final class AutomationController {
         for id in managedNow {
             guard let row = app.store.rows[id], let l = result.limits[id] else { continue }
             if row.snapshot.downloadLimit != l.down || row.snapshot.uploadLimit != l.up {
-                Task { await app.engine.setLimits([id], download: l.down, upload: l.up) }
+                Task { await app.engine.setLimits([id], download: l.down, upload: l.up, persist: false) }
             }
         }
     }
@@ -482,9 +487,9 @@ final class AutomationController {
         partFileCompleted(id, index: index)
         guard app.settings.quarantineDownloads else { return }
         Task {
-            guard let files = await app.engine.files(id), index < files.count,
+            guard let path = await app.engine.filePath(id, index: index),
                   let save = app.store.rows[id]?.snapshot.savePath else { return }
-            let url = URL(fileURLWithPath: save).appendingPathComponent(files[index].path)
+            let url = URL(fileURLWithPath: save).appendingPathComponent(path)
             Quarantine.mark(url, torrentName: app.name(of: id))
         }
     }

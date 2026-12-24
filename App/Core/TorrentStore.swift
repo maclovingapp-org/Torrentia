@@ -116,6 +116,8 @@ final class TorrentStore {
     @ObservationIgnored var stallPolicy = StallPolicy()
     @ObservationIgnored private var lastVolatileSort = Date.distantPast
     @ObservationIgnored private var pendingRecompute = false
+    @ObservationIgnored private var lastRecompute = ContinuousClock.now - .seconds(1)
+    private static let recomputeInterval: Duration = .milliseconds(100)
     @ObservationIgnored private var visibleIDs: [TorrentID] = []
 
     /// Re-sorting on volatile keys (speed, progress…) happens at most this often.
@@ -171,7 +173,9 @@ final class TorrentStore {
                 membershipChanged = true
             }
         }
-        if membershipChanged || filterMayChange {
+        if membershipChanged {
+            scheduleRecompute()
+        } else if filterMayChange {
             recompute()
         } else if sort.key.isVolatile, now.timeIntervalSince(lastVolatileSort) >= Self.volatileSortInterval {
             recompute()
@@ -183,7 +187,20 @@ final class TorrentStore {
     func remove(_ id: TorrentID) {
         guard rows.removeValue(forKey: id) != nil else { return }
         selection.remove(id)
-        recompute()
+        scheduleRecompute()
+    }
+
+    /// Recomputes now, or shortly after the last time. Adding or removing many torrents arrives
+    /// as one event per torrent; recomputing the whole library for each would freeze the window.
+    private func scheduleRecompute() {
+        guard !pendingRecompute else { return }
+        if ContinuousClock.now - lastRecompute >= Self.recomputeInterval { recompute(); return }
+        pendingRecompute = true
+        Task { [weak self] in
+            try? await Task.sleep(for: Self.recomputeInterval)
+            guard let self, self.pendingRecompute else { return }
+            self.recompute()
+        }
     }
 
     func setUserMetadata(_ metadata: [TorrentID: TorrentUserMetadata]) {
@@ -222,6 +239,7 @@ final class TorrentStore {
     /// Recomputes the visible list, sidebar counts and totals. Runs on the main actor but is
     /// linear in the library size (~1 ms for 1,000 torrents).
     func recompute(now: Date = Date()) {
+        defer { pendingRecompute = false; lastRecompute = .now }
         let search = TorrentSearch(searchText)
         var statusCounts: [StatusFilter: Int] = [:]
         var labelCounts: [UUID: Int] = [:]

@@ -117,7 +117,7 @@ final class AddTorrentController {
     var currentDraft: AddTorrentDraft? { drafts.first }
 
     static let maximumTorrentBytes = 64 * 1024 * 1024
-    static let maximumURLDownloadBytes: Int64 = 20 * 1024 * 1024
+    static let maximumURLDownloadBytes = 20 * 1024 * 1024
 
     init(app: AppModel) { self.app = app }
 
@@ -227,15 +227,10 @@ final class AddTorrentController {
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
         request.setValue("application/x-bittorrent, */*;q=0.5", forHTTPHeaderField: "Accept")
         let session = URLSession(configuration: .ephemeral)
-        let (bytes, response) = try await session.bytes(for: request)
+        defer { session.finishTasksAndInvalidate() }
+        let (data, response) = try await BoundedDownload.data(for: request, session: session, limit: Self.maximumURLDownloadBytes)
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
             throw URLError(.badServerResponse)
-        }
-        if response.expectedContentLength > Self.maximumURLDownloadBytes { throw URLError(.dataLengthExceedsMaximum) }
-        var data = Data()
-        for try await byte in bytes {
-            data.append(byte)
-            if data.count > Self.maximumURLDownloadBytes { throw URLError(.dataLengthExceedsMaximum) }
         }
         return data
     }

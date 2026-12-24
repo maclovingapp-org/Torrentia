@@ -4,10 +4,10 @@ Torrentia includes the following third-party software. Each component is used un
 
 | Component | Version | License | Source |
 |---|---|---|---|
-| libtorrent-rasterbar | 2.1.2 (commit 6da363d2994f17c0b3c0450d124cf73a31a73847) | BSD 3-Clause | https://github.com/arvidn/libtorrent |
-| OpenSSL | 3.5.8 LTS | Apache License 2.0 | https://github.com/openssl/openssl |
+| libtorrent-rasterbar | 2.1.3 (commit 87b77c039e98200e0e7625ddc5bdc55b44c7f2c1) | BSD 3-Clause | https://github.com/arvidn/libtorrent |
+| OpenSSL | 3.5.10 LTS | Apache License 2.0 | https://github.com/openssl/openssl |
 | Boost (headers only) | 1.92.0 | Boost Software License 1.0 | https://www.boost.org |
-| Sparkle | 2.10.0 | MIT (and bundled notices) | https://github.com/sparkle-project/Sparkle |
+| Sparkle | 2.11.1 | MIT (and bundled notices) | https://github.com/sparkle-project/Sparkle |
 | Sora (font) | variable, Google Fonts release | SIL Open Font License 1.1 | https://github.com/sora-xor/sora-font |
 | JetBrains Mono (font) | variable, Google Fonts release | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono |
 | Natural Earth land outlines (globe) | 110m, via world-atlas 2.0.2 | Public domain | https://www.naturalearthdata.com |

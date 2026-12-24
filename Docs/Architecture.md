@@ -14,7 +14,7 @@
 └──────────────┬─────────────┘  └───────────────────────┘  └──────────────────────┘
                │ narrow Objective-C API (NS_SWIFT_SENDABLE value objects)
 ┌──────────────▼─────────────┐
-│ TorrentEngineBridge (ObjC++)│  libtorrent 2.1.2 + OpenSSL 3.5.8, statically linked,
+│ TorrentEngineBridge (ObjC++)│  libtorrent 2.1.3 + OpenSSL 3.5.10, statically linked,
 │ TEBSession, conversions     │  only 33 symbols exported (Config/TorrentEngineBridge.exp)
 └─────────────────────────────┘
 TorrentiaDomain: pure Swift models, formatting, filtering, RSS/episode parsing, security

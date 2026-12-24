@@ -266,14 +266,19 @@ actor TransmissionRPC {
         }
         let items: [Any] = (value as? [Any]) ?? [value]
         var result: [TorrentID] = []
+        var byHash: [String: TorrentID]?
         for item in items.prefix(RemoteRequestHandler.maximumIDs) {
             if let n = Self.int(item), let id = torrentIDs[n] { result.append(id); continue }
             if let s = item as? String {
-                let lower = s.lowercased()
-                if let match = all.first(where: { $0.infoHashes.v1?.lowercased() == lower || $0.infoHashes.v2?.lowercased() == lower
-                    || $0.id.rawValue.lowercased() == lower }) {
-                    result.append(match.id)
+                // Built once per request, so a long list of hashes doesn't rescan the library.
+                if byHash == nil {
+                    var table: [String: TorrentID] = [:]
+                    for t in all {
+                        for hash in [t.infoHashes.v1, t.infoHashes.v2, t.id.rawValue] { if let hash { table[hash.lowercased()] = t.id } }
+                    }
+                    byHash = table
                 }
+                if let match = byHash?[s.lowercased()] { result.append(match) }
             }
         }
         return result
@@ -339,11 +344,11 @@ actor TransmissionRPC {
         }
 
         var priorities: [Int: FilePriority] = [:]
-        for i in Self.ints(args["files-unwanted"]) { priorities[i] = .skip }
+        for i in Self.fileIndices(args["files-unwanted"]) { priorities[i] = .skip }
         for (key, p) in [("priority-low", FilePriority.low), ("priority-normal", .normal), ("priority-high", .high)] {
-            for i in Self.ints(args[key]) where priorities[i] != .skip { priorities[i] = p }
+            for i in Self.fileIndices(args[key]) where priorities[i] != .skip { priorities[i] = p }
         }
-        for i in Self.ints(args["files-wanted"]) where priorities[i] == nil || priorities[i] == .skip { priorities[i] = .normal }
+        for i in Self.fileIndices(args["files-wanted"]) where priorities[i] == nil || priorities[i] == .skip { priorities[i] = .normal }
         if !priorities.isEmpty { c.filePriorities = priorities }
 
         if args["trackerList"] != nil || args["trackerAdd"] != nil || args["trackerRemove"] != nil || args["trackerReplace"] != nil {
@@ -370,7 +375,7 @@ actor TransmissionRPC {
         if let pairs = args["trackerReplace"] as? [Any] {
             var i = 0
             while i + 1 < pairs.count {
-                if let index = Self.int(pairs[i]), index < replaced.count, let url = pairs[i + 1] as? String { replaced[index].url = url }
+                if let index = Self.int(pairs[i]), replaced.indices.contains(index), let url = pairs[i + 1] as? String { replaced[index].url = url }
                 i += 2
             }
         }
@@ -407,9 +412,9 @@ actor TransmissionRPC {
         request.paused = args["paused"] as? Bool
         request.labels = (args["labels"] as? [String]) ?? []
         request.sequential = ((args["sequential_download"] ?? args["sequentialDownload"]) as? Bool) ?? false
-        for i in Self.ints(args["files-unwanted"]) { request.filePriorities[i] = .skip }
+        for i in Self.fileIndices(args["files-unwanted"]) { request.filePriorities[i] = .skip }
         for (key, p) in [("priority-low", FilePriority.low), ("priority-high", .high)] {
-            for i in Self.ints(args[key]) where request.filePriorities[i] != .skip { request.filePriorities[i] = p }
+            for i in Self.fileIndices(args[key]) where request.filePriorities[i] != .skip { request.filePriorities[i] = p }
         }
         let added = try await extended.remoteAdd(request)
         let info: [String: Any] = ["id": numericID(added.id), "name": added.name, "hashString": added.id.rawValue]
@@ -537,19 +542,31 @@ actor TransmissionRPC {
 
     // MARK: Helpers
 
+    /// Far above any real limit, index or id, and small enough that turning kB into bytes or
+    /// minutes into seconds can't overflow.
+    static let largestInt = 1 << 40
+
     static func int(_ v: Any?) -> Int? {
-        if let n = v as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() { return n.intValue }
-        if let s = v as? String { return Int(s) }
-        return nil
+        let value: Int?
+        if let n = v as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() { value = n.intValue }
+        else if let s = v as? String { value = Int(s) }
+        else { value = nil }
+        return value.map { min(max($0, -largestInt), largestInt) }
     }
 
+    /// Never infinite or NaN: those can't be written to the settings file.
     static func double(_ v: Any?) -> Double? {
-        if let n = v as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() { return n.doubleValue }
-        if let s = v as? String { return Double(s) }
-        return nil
+        let value: Double?
+        if let n = v as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() { value = n.doubleValue }
+        else if let s = v as? String { value = Double(s) }
+        else { value = nil }
+        return value.flatMap { $0.isFinite ? $0 : nil }
     }
 
     static func ints(_ v: Any?) -> [Int] { ((v as? [Any]) ?? []).compactMap { int($0) } }
+
+    /// Positions in a torrent's file list; negative ones name nothing.
+    static func fileIndices(_ v: Any?) -> [Int] { ints(v).filter { $0 >= 0 } }
 
     static func json(_ object: Any) -> HTTPResponse {
         let data = (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .fragmentsAllowed])) ?? Data("{}".utf8)

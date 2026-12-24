@@ -27,6 +27,8 @@ public enum BlocklistLoader {
     }
 
     public static let maximumBytes: Int64 = 200 * 1024 * 1024
+    static let maximumExpandedBytes: Int64 = 2 * 1024 * 1024 * 1024
+    static let maximumLineBytes = 64 * 1024
 
     /// Downloads a list over HTTPS into a temporary file, then parses it.
     public static func download(from url: URL, session: URLSession = .shared) async throws -> Result {
@@ -53,7 +55,18 @@ public enum BlocklistLoader {
 
         var parser = BlocklistParser()
         var lineBuffer = Data()
-        func consume(_ chunk: Data) {
+        var isSkippingLine = false
+        var total: Int64 = 0
+        func consume(_ chunk: Data) throws {
+            // A small compressed file can expand to almost anything.
+            total += Int64(chunk.count)
+            guard total <= maximumExpandedBytes else { throw LoadError.tooLarge }
+            var chunk = chunk
+            if isSkippingLine {
+                guard let newline = chunk.firstIndex(of: 0x0A) else { return }
+                chunk = chunk[(newline + 1)...]
+                isSkippingLine = false
+            }
             lineBuffer.append(chunk)
             var start = lineBuffer.startIndex
             while let newline = lineBuffer[start...].firstIndex(of: 0x0A) {
@@ -64,6 +77,10 @@ public enum BlocklistLoader {
                 start = lineBuffer.index(after: newline)
             }
             lineBuffer.removeSubrange(lineBuffer.startIndex..<start)
+            if lineBuffer.count > maximumLineBytes {
+                lineBuffer.removeAll()
+                isSkippingLine = true
+            }
         }
 
         let head = try handle.read(upToCount: 10) ?? Data()
@@ -77,15 +94,17 @@ public enum BlocklistLoader {
                     payload.read(length)
                 }
                 while let chunk = try filter.readData(ofLength: 256 * 1024), !chunk.isEmpty {
-                    autoreleasepool { consume(chunk) }
+                    try autoreleasepool { try consume(chunk) }
                 }
+            } catch let error as LoadError {
+                throw error
             } catch {
                 throw LoadError.decompression
             }
         } else {
-            consume(head)
+            try consume(head)
             while let chunk = try handle.read(upToCount: 256 * 1024), !chunk.isEmpty {
-                autoreleasepool { consume(chunk) }
+                try autoreleasepool { try consume(chunk) }
             }
         }
         if !lineBuffer.isEmpty, let last = String(data: lineBuffer, encoding: .utf8) {

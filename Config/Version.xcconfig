@@ -1,4 +1,4 @@
 // Single build-settings source of truth for Torrentia's version.
 // Managed by script/release.sh — do not edit by hand during a release.
-MARKETING_VERSION = 2.6.0
+MARKETING_VERSION = 2.6.1
 CURRENT_PROJECT_VERSION = 1

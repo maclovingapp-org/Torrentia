@@ -112,5 +112,5 @@ enum Diagnostics {
 }
 
 enum TorrentiaEngineInfo {
-    static var version: String { "libtorrent-rasterbar 2.1.2" }
+    static var version: String { "libtorrent-rasterbar 2.1.3" }
 }

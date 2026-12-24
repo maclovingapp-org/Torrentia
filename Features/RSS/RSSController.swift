@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import TorrentiaDomain
 import TorrentiaPersistence
+import TorrentiaRemote
 
 /// Persisted RSS configuration.
 struct RSSDocument: Codable, Sendable, Equatable {
@@ -24,6 +25,10 @@ final class RSSController {
     private(set) var refreshing = Set<UUID>()
     private(set) var failures: [FeedFailure] = []
     private(set) var history = Set<String>()
+    /// Items whose .torrent is being fetched right now, and how often fetching one has failed.
+    @ObservationIgnored private var downloading = Set<String>()
+    @ObservationIgnored private var downloadAttempts: [String: Int] = [:]
+    static let maximumDownloadAttempts = 5
 
     init(app: AppModel) {
         self.app = app
@@ -112,7 +117,7 @@ final class RSSController {
             var request = URLRequest(url: feed.url)
             if let etag = feed.etag { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
             if let modified = feed.lastModified { request.setValue(modified, forHTTPHeaderField: "If-Modified-Since") }
-            let (data, response) = try await session.data(for: request)
+            let (data, response) = try await BoundedDownload.data(for: request, session: session, limit: FeedParser.maximumFeedBytes)
             let http = response as? HTTPURLResponse
             if http?.statusCode == 304 {
                 feed.lastRefreshed = Date()
@@ -185,7 +190,28 @@ final class RSSController {
                                                              startMode: result.rule.startMode)
             switch target {
             case .magnet(let magnet): app.add.addMagnet(magnet, origin: .rss(feedName: feedName, options: options))
-            case .remoteTorrent(let url): app.add.fetch(url, origin: .rss(feedName: feedName, options: options))
+            case .remoteTorrent(let url):
+                let key = result.evaluation.duplicateKey
+                // Another feed's refresh may have handled this item while this loop was waiting.
+                guard !history.contains(key), downloading.insert(key).inserted else { continue }
+                defer { downloading.remove(key) }
+                do {
+                    let data = try await app.add.downloadTorrent(url)
+                    let name = url.deletingPathExtension().lastPathComponent
+                    app.add.addTorrentData(data, displayName: name.isEmpty ? result.item.title : name, origin: .rss(feedName: feedName, options: options))
+                    downloadAttempts.removeValue(forKey: key)
+                } catch {
+                    // Not in the history yet, so the next refresh tries again. A link that never
+                    // works is given up after a few tries.
+                    downloadAttempts[key, default: 0] += 1
+                    guard downloadAttempts[key, default: 0] >= Self.maximumDownloadAttempts || error is RemoteActionError else { continue }
+                    downloadAttempts.removeValue(forKey: key)
+                    app.add.importFailed(String(localized: "The torrent couldn’t be downloaded from \(url.host() ?? "the server")."),
+                                         detail: "\(Redactor().redact(url: url)): \(error.localizedDescription)")
+                    history.insert(key)
+                    recorded.append((key, result.rule.id, result.item.title))
+                    continue
+                }
             case .localFile: continue
             }
             history.insert(result.evaluation.duplicateKey)

@@ -70,23 +70,32 @@ TEBTorrentStatus *makeStatus(lt::torrent_status const &st, std::string const &to
 
 namespace {
 
+/// Raw names are kept only to explain what was wrong with them, so they're clipped: a long name
+/// repeated in front of a few hundred thousand files would otherwise take gigabytes. A clipped
+/// name is still longer than any file system allows, so it is still reported.
+constexpr std::size_t kMaxRawComponent = 1024;
+constexpr std::size_t kMaxRawPathBytes = 192 * 1024 * 1024;
+
+std::string clipped(lt::string_view s) { return std::string(s.substr(0, std::min(s.size(), kMaxRawComponent))); }
+
 std::string stringAt(lt::bdecode_node const &dict, char const *utf8Key, char const *key) {
     auto v = dict.dict_find_string_value(utf8Key);
-    if (!v.empty()) return std::string(v);
-    return std::string(dict.dict_find_string_value(key));
+    if (!v.empty()) return clipped(v);
+    return clipped(dict.dict_find_string_value(key));
 }
 
-void walkFileTree(lt::bdecode_node const &node, std::string const &prefix, std::vector<std::string> &out, int depth) {
-    if (depth > 128 || node.type() != lt::bdecode_node::dict_t) return;
+void walkFileTree(lt::bdecode_node const &node, std::string const &prefix, std::vector<std::string> &out, std::size_t &bytes, int depth) {
+    if (depth > 128 || bytes > kMaxRawPathBytes || node.type() != lt::bdecode_node::dict_t) return;
     for (int i = 0; i < node.dict_size(); ++i) {
         auto [key, child] = node.dict_at(i);
         if (key.empty()) {
             // Leaf marker: the path up to here names a file.
+            bytes += prefix.size();
             out.push_back(prefix);
             continue;
         }
-        std::string path = prefix.empty() ? std::string(key) : prefix + "/" + std::string(key);
-        walkFileTree(child, path, out, depth + 1);
+        std::string path = prefix.empty() ? clipped(key) : prefix + "/" + clipped(key);
+        walkFileTree(child, path, out, bytes, depth + 1);
     }
 }
 
@@ -98,6 +107,7 @@ std::vector<std::string> rawPathsFromInfo(lt::bdecode_node const &info) {
     std::string const name = stringAt(info, "name.utf-8", "name");
 
     auto files = info.dict_find_list("files");
+    std::size_t bytes = 0;
     if (files) {
         for (int i = 0; i < files.list_size(); ++i) {
             auto f = files.list_at(i);
@@ -108,9 +118,12 @@ std::vector<std::string> rawPathsFromInfo(lt::bdecode_node const &info) {
             if (path) {
                 for (int j = 0; j < path.list_size(); ++j) {
                     joined += "/";
-                    joined += std::string(path.list_string_value_at(j));
+                    joined += clipped(path.list_string_value_at(j));
+                    if (joined.size() > kMaxRawPathBytes) return {};
                 }
             }
+            bytes += joined.size();
+            if (bytes > kMaxRawPathBytes) return {};
             out.push_back(joined);
         }
         return out;
@@ -118,7 +131,8 @@ std::vector<std::string> rawPathsFromInfo(lt::bdecode_node const &info) {
     auto tree = info.dict_find_dict("file tree");
     if (tree) {
         std::vector<std::string> leaves;
-        walkFileTree(tree, "", leaves, 0);
+        walkFileTree(tree, "", leaves, bytes, 0);
+        if (bytes + leaves.size() * name.size() > kMaxRawPathBytes) return {};
         // A v2 single-file torrent's tree holds just the name; multi-file trees are rooted at name.
         if (leaves.size() == 1 && leaves[0] == name) return leaves;
         for (auto &leaf : leaves) out.push_back(name + "/" + leaf);

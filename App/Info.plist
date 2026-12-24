@@ -122,6 +122,6 @@
 	<key>SURequireSignedFeed</key>
 	<false/>
 	<key>TorrentiaEngineVersion</key>
-	<string>libtorrent-rasterbar 2.1.2 (6da363d2994f17c0b3c0450d124cf73a31a73847)</string>
+	<string>libtorrent-rasterbar 2.1.3 (87b77c039e98200e0e7625ddc5bdc55b44c7f2c1)</string>
 </dict>
 </plist>

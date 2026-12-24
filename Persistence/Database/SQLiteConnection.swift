@@ -153,7 +153,9 @@ final class SQLiteConnection {
         guard sqlite3_open(destination.path, &dest) == SQLITE_OK, let dest else { throw SQLiteError.open("backup target") }
         defer { sqlite3_close_v2(dest) }
         guard let b = sqlite3_backup_init(dest, "main", handle, "main") else { throw SQLiteError.step("backup init") }
-        sqlite3_backup_step(b, -1)
-        sqlite3_backup_finish(b)
+        let step = sqlite3_backup_step(b, -1)
+        let finish = sqlite3_backup_finish(b)
+        // An incomplete copy (disk full, database busy) must never replace a good backup.
+        guard step == SQLITE_DONE, finish == SQLITE_OK else { throw SQLiteError.step("backup incomplete (\(step))") }
     }
 }

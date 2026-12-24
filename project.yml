@@ -17,7 +17,7 @@ settings:
 packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
-    exactVersion: 2.10.0
+    exactVersion: 2.11.1
   MaclovingKit:
     url: https://github.com/maclovingapp-org/macloving-kit
     from: 1.0.0
@@ -186,6 +186,8 @@ targets:
     platform: macOS
     sources:
       - path: Tests/TorrentiaTests
+      # The library list's model is plain Swift, so it's compiled in and tested without the app.
+      - path: App/Core/TorrentStore.swift
     dependencies:
       - target: TorrentiaDomain
       - target: TorrentiaPersistence

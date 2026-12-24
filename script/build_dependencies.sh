@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builds Torrentia's pinned native dependencies into Vendor/out.
 #
-#   libtorrent-rasterbar 2.1.2  (git tag v2.1.2, commit 6da363d2994f17c0b3c0450d124cf73a31a73847)
-#   OpenSSL 3.5.8 LTS            (TLS for HTTPS trackers, SSL torrents, web seeds)
+#   libtorrent-rasterbar 2.1.3  (git tag v2.1.3, commit 87b77c039e98200e0e7625ddc5bdc55b44c7f2c1)
+#   OpenSSL 3.5.10 LTS            (TLS for HTTPS trackers, SSL torrents, web seeds)
 #   Boost 1.92.0 headers only    (libtorrent uses header-only Boost.Asio/System)
 #
 # Everything is compiled as static, arm64, macOS 26.0 minimum, and linked only into
@@ -16,10 +16,10 @@ SRC="$VENDOR/src"
 OUT="$VENDOR/out"
 WORK="$VENDOR/work"
 
-LT_VERSION="2.1.2"
-LT_TAG="v2.1.2"
-LT_COMMIT="6da363d2994f17c0b3c0450d124cf73a31a73847"
-OPENSSL_VERSION="3.5.8"
+LT_VERSION="2.1.3"
+LT_TAG="v2.1.3"
+LT_COMMIT="87b77c039e98200e0e7625ddc5bdc55b44c7f2c1"
+OPENSSL_VERSION="3.5.10"
 BOOST_VERSION="1.92.0"
 MACOS_MIN="26.0"
 ARCH="arm64"
@@ -51,6 +51,9 @@ fi
 command -v cmake >/dev/null || { echo "cmake is required: brew install cmake ninja" >&2; exit 1; }
 command -v ninja >/dev/null || { echo "ninja is required: brew install cmake ninja" >&2; exit 1; }
 
+# The pinned inputs changed (or nothing is built yet): start clean, so a library built from an
+# older version is never mistaken for the current one below.
+rm -rf "$OUT"
 mkdir -p "$SRC" "$OUT" "$WORK"
 JOBS="$(sysctl -n hw.ncpu)"
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
@@ -99,6 +102,10 @@ fi
 
 # ---------------------------------------------------------------- libtorrent
 LT_SRC="$SRC/libtorrent"
+if [[ -d "$LT_SRC/.git" && "$(git -C "$LT_SRC" rev-parse HEAD)" != "$LT_COMMIT" ]]; then
+  echo "[deps] replacing the libtorrent checkout of another version"
+  rm -rf "$LT_SRC"
+fi
 if [[ ! -d "$LT_SRC/.git" ]]; then
   echo "[deps] cloning libtorrent $LT_TAG"
   git clone --quiet --depth 1 --branch "$LT_TAG" --recurse-submodules --shallow-submodules \

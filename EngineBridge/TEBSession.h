@@ -89,6 +89,8 @@ NS_SWIFT_SENDABLE
 
 // Files
 - (nullable NSArray<TEBFileStatus *> *)fileStatusesForTorrent:(NSString *)torrentID;
+/// One file's current path relative to the save path, or nil when there is no such file.
+- (nullable NSString *)pathOfFile:(NSInteger)fileIndex torrent:(NSString *)torrentID;
 - (void)setFilePriorities:(NSArray<NSNumber *> *)priorities torrent:(NSString *)torrentID;
 - (void)setPriority:(int)priority forFileIndexes:(NSIndexSet *)indexes torrent:(NSString *)torrentID;
 - (void)renameFile:(NSInteger)fileIndex to:(NSString *)newRelativePath torrent:(NSString *)torrentID;

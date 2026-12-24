@@ -28,13 +28,15 @@ public struct TorrentFileSummary: Sendable, Equatable {
 
     /// Large enough for any real torrent's metadata, small enough to keep previews quick.
     public static let maximumBytes = 32 * 1024 * 1024
+    static let maximumTrackers = 5_000
 
     public static func parse(_ data: Data) throws -> TorrentFileSummary {
         guard data.count <= maximumBytes else { throw ParseError.tooLarge }
         var reader = BencodeReader(bytes: [UInt8](data))
         guard case .dictionary(let root)? = try? reader.readValue(), let info = root["info"]?.dictionary else { throw ParseError.notATorrent }
 
-        let name = info["name.utf-8"]?.string ?? info["name"]?.string ?? "Untitled"
+        // The name is repeated in front of every file's path, so an absurdly long one is clipped.
+        let name = String((info["name.utf-8"]?.string ?? info["name"]?.string ?? "Untitled").prefix(1024))
         var files: [File] = []
         if let list = info["files"]?.list {
             for entry in list {
@@ -52,11 +54,15 @@ public struct TorrentFileSummary: Sendable, Equatable {
 
         var trackers: [String] = []
         if let tiers = root["announce-list"]?.list {
-            for tier in tiers { for url in tier.list ?? [] { if let s = url.string, !trackers.contains(s) { trackers.append(s) } } }
+            var seen = Set<String>()
+            for url in tiers.lazy.flatMap({ $0.list ?? [] }) {
+                guard trackers.count < maximumTrackers else { break }
+                if let s = url.string, seen.insert(s).inserted { trackers.append(s) }
+            }
         }
         if let a = root["announce"]?.string, !trackers.contains(a) { trackers.insert(a, at: 0) }
         var seeds: [String] = []
-        if let s = root["url-list"]?.string { seeds = [s] } else { seeds = (root["url-list"]?.list ?? []).compactMap(\.string) }
+        if let s = root["url-list"]?.string { seeds = [s] } else { seeds = (root["url-list"]?.list ?? []).prefix(maximumTrackers).compactMap(\.string) }
 
         let hasV1 = info["pieces"] != nil
         let hasV2 = info["meta version"]?.integer == 2
@@ -66,7 +72,10 @@ public struct TorrentFileSummary: Sendable, Equatable {
             hash = Insecure.SHA1.hash(data: data.subdata(in: range)).map { String(format: "%02x", $0) }.joined()
         }
         return TorrentFileSummary(
-            name: name, files: files, totalSize: files.reduce(0) { $0 + $1.size },
+            name: name, files: files, totalSize: files.reduce(0) { total, file in
+                let (sum, overflow) = total.addingReportingOverflow(file.size)
+                return overflow ? .max : sum
+            },
             pieceLength: info["piece length"]?.integer, isPrivate: info["private"]?.integer == 1,
             trackers: trackers, webSeeds: seeds,
             comment: root["comment.utf-8"]?.string ?? root["comment"]?.string,
@@ -106,12 +115,16 @@ struct BencodeReader {
     let bytes: [UInt8]
     var position = 0
     private var depth = 0
+    private var valueCount = 0
+    /// Bounds memory: 32 MB of tiny values would otherwise expand to gigabytes.
+    static let maximumValues = 4_000_000
     private(set) var infoRange: Range<Int>?
 
     init(bytes: [UInt8]) { self.bytes = bytes }
 
     mutating func readValue() throws -> BencodeValue {
-        guard position < bytes.count, depth < 64 else { throw Failure.malformed }
+        guard position < bytes.count, depth < 64, valueCount < Self.maximumValues else { throw Failure.malformed }
+        valueCount += 1
         switch bytes[position] {
         case UInt8(ascii: "i"):
             position += 1
@@ -143,7 +156,7 @@ struct BencodeReader {
         case UInt8(ascii: "0")...UInt8(ascii: "9"):
             let colon = try find(UInt8(ascii: ":"))
             guard let text = String(bytes: bytes[position..<colon], encoding: .ascii), let length = Int(text),
-                  length >= 0, colon + 1 + length <= bytes.count else { throw Failure.malformed }
+                  length >= 0, length <= bytes.count - colon - 1 else { throw Failure.malformed }
             position = colon + 1 + length
             return .bytes(Array(bytes[(colon + 1)..<position]))
         default:

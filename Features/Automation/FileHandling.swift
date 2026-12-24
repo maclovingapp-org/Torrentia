@@ -35,8 +35,8 @@ extension AutomationController {
     func partFileCompleted(_ id: TorrentID, index: Int) {
         guard app.userMetadata[id]?.usesPartSuffix == true else { return }
         Task {
-            guard let files = await app.engine.files(id), index < files.count, PartSuffix.has(files[index].path) else { return }
-            await app.engine.renameFile(id, index: index, to: PartSuffix.removing(from: files[index].path))
+            guard let path = await app.engine.filePath(id, index: index), PartSuffix.has(path) else { return }
+            await app.engine.renameFile(id, index: index, to: PartSuffix.removing(from: path))
         }
     }
 

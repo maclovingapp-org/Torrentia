@@ -11,10 +11,10 @@ SPARKLE_LICENSE="$(find "$ROOT/build/DerivedData/SourcePackages/checkouts/Sparkl
   echo
   echo "| Component | Version | License | Source |"
   echo "|---|---|---|---|"
-  echo "| libtorrent-rasterbar | 2.1.2 (commit 6da363d2994f17c0b3c0450d124cf73a31a73847) | BSD 3-Clause | https://github.com/arvidn/libtorrent |"
-  echo "| OpenSSL | 3.5.8 LTS | Apache License 2.0 | https://github.com/openssl/openssl |"
+  echo "| libtorrent-rasterbar | 2.1.3 (commit 87b77c039e98200e0e7625ddc5bdc55b44c7f2c1) | BSD 3-Clause | https://github.com/arvidn/libtorrent |"
+  echo "| OpenSSL | 3.5.10 LTS | Apache License 2.0 | https://github.com/openssl/openssl |"
   echo "| Boost (headers only) | 1.92.0 | Boost Software License 1.0 | https://www.boost.org |"
-  echo "| Sparkle | 2.10.0 | MIT (and bundled notices) | https://github.com/sparkle-project/Sparkle |"
+  echo "| Sparkle | 2.11.1 | MIT (and bundled notices) | https://github.com/sparkle-project/Sparkle |"
   echo
   echo "libtorrent's bundled \`try_signal\` helper is part of the libtorrent source tree and covered by its license. Torrentia statically links libtorrent and OpenSSL into TorrentEngineBridge.framework and does not modify their sources."
   for pair in "libtorrent-rasterbar:$ROOT/Vendor/out/LIBTORRENT_LICENSE.txt" \

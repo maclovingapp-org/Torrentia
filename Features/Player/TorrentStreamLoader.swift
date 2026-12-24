@@ -90,7 +90,7 @@ final class TorrentStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unche
         let end = min(fileSize, start + max(0, length))
         // The ".part" suffix can come off while playing, so read whichever name exists now.
         let finished = URL(fileURLWithPath: PartSuffix.removing(from: fileURL.path))
-        let handle = (try? FileHandle(forReadingFrom: fileURL)) ?? (try? FileHandle(forReadingFrom: finished))
+        var handle: FileHandle?
         defer { try? handle?.close() }
         while offset < end {
             if Task.isCancelled || request.isCancelled { return }
@@ -100,6 +100,8 @@ final class TorrentStreamLoader: NSObject, AVAssetResourceLoaderDelegate, @unche
             }
             if await engine.havePieces(torrentID, pieces) {
                 lock.withLock { waitingForPieces = nil }
+                // Opened only now: before the first piece is written the file may not exist yet.
+                if handle == nil { handle = (try? FileHandle(forReadingFrom: fileURL)) ?? (try? FileHandle(forReadingFrom: finished)) }
                 guard let handle, (try? handle.seek(toOffset: UInt64(offset))) != nil,
                       let data = try? handle.read(upToCount: Int(chunk)), !data.isEmpty else {
                     request.finishLoading(with: CocoaError(.fileReadUnknown)); return

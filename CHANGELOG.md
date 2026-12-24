@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.1
+
+- Move Data to Trash takes only the torrent's own files. Anything else in the folder stays.
+- Damaged or malicious torrents and magnet links can no longer crash the app or fill up memory.
+- RSS downloads that fail are tried again instead of being skipped for good.
+- Adding or removing many torrents at once no longer freezes the window.
+- The torrent engine and encryption library have their latest security fixes.
+
 ## 2.6.0
 
 - See a torrent's full name on its details screen, and copy it from the menus. In the library, hover over a name that's cut off to read all of it.

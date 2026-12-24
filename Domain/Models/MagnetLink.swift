@@ -135,13 +135,17 @@ public struct MagnetLink: Sendable, Hashable {
         return true
     }
 
+    static let maximumSelection = 100_000
+
     static func parseSelection(_ value: String) -> [Int]? {
         var result: [Int] = []
         for part in value.split(separator: ",") {
+            // The limit is on the whole list: a short link can repeat a large range thousands of times.
+            guard result.count < maximumSelection else { break }
             let bounds = part.split(separator: "-")
             if bounds.count == 1, let n = Int(bounds[0]), n >= 0 { result.append(n) }
-            else if bounds.count == 2, let a = Int(bounds[0]), let b = Int(bounds[1]), a >= 0, b >= a, b - a < 100_000 {
-                result.append(contentsOf: a...b)
+            else if bounds.count == 2, let a = Int(bounds[0]), let b = Int(bounds[1]), a >= 0, b >= a, b - a < maximumSelection {
+                result.append(contentsOf: (a...b).prefix(maximumSelection - result.count))
             }
         }
         return result.isEmpty ? nil : result

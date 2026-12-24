@@ -534,9 +534,11 @@ public actor TorrentEngine {
         ids.forEach(markDirty)
     }
 
-    public func setLimits(_ ids: [TorrentID], download: Int, upload: Int) {
+    /// `persist` is false for limits the bandwidth balancer adjusts every few seconds: rewriting
+    /// each torrent's resume file for them would keep the disk busy for nothing.
+    public func setLimits(_ ids: [TorrentID], download: Int, upload: Int, persist: Bool = true) {
         forEach(ids) { $0.setDownloadLimit(Int32(clamping: download), uploadLimit: Int32(clamping: upload), torrent: $1) }
-        ids.forEach(markDirty)
+        if persist { ids.forEach(markDirty) }
     }
 
     public func setPeerLimits(_ ids: [TorrentID], connections: Int, uploads: Int) {
@@ -569,7 +571,7 @@ public actor TorrentEngine {
         let queued = snapshots.values.filter { $0.queuePosition >= 0 }.sorted { $0.queuePosition < $1.queuePosition }.map(\.id)
         let finalOrder = QueuePlanner.simulate(move, selected: Set(ids), queue: queued)
         guard finalOrder != queued else { return }
-        for (position, id) in finalOrder.enumerated() where queued.firstIndex(of: id) != position {
+        for (position, id) in finalOrder.enumerated() where !queued.indices.contains(position) || queued[position] != id {
             s.setQueuePosition(Int32(position), torrent: id.rawValue)
         }
         ids.forEach(markDirty)
@@ -589,6 +591,12 @@ public actor TorrentEngine {
 
     public func files(_ id: TorrentID) -> [FileStatus]? {
         session?.fileStatuses(forTorrent: id.rawValue)?.map(BridgeMapping.fileStatus)
+    }
+
+    /// Where one file currently is, relative to the save path. Much cheaper than `files(_:)`,
+    /// which describes every file in the torrent.
+    public func filePath(_ id: TorrentID, index: Int) -> String? {
+        session?.path(ofFile: index, torrent: id.rawValue)
     }
 
     public func setFilePriority(_ id: TorrentID, indexes: IndexSet, priority: FilePriority) {

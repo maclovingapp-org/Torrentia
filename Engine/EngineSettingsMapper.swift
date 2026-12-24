@@ -92,7 +92,7 @@ public enum EngineSettingsMapper {
         s["checking_mem_usage"] = 256        // 16 KiB blocks → 4 MiB while checking
 
         // Identity
-        s["user_agent"] = "Torrentia/\(appVersion.major).\(appVersion.minor).\(appVersion.patch) libtorrent/2.1.2"
+        s["user_agent"] = "Torrentia/\(appVersion.major).\(appVersion.minor).\(appVersion.patch) libtorrent/2.1.3"
         s["handshake_client_version"] = "Torrentia \(appVersion.major).\(appVersion.minor).\(appVersion.patch)"
         s["peer_fingerprint"] = peerFingerprint(appVersion)
         s["anonymous_mode"] = c.anonymousMode

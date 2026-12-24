@@ -3,6 +3,36 @@ import Testing
 @testable import TorrentiaDomain
 @testable import TorrentiaRemote
 
+/// A data source with the richer calls, recording what reached it.
+actor ExtendedDataSource: RemoteControlExtendedDataSource {
+    let snapshot = Sample.snapshot(Sample.id("a"))
+    private(set) var changes: [RemoteTorrentChanges] = []
+    private(set) var settings: [RemoteSessionSettings] = []
+    private(set) var groups: [RemoteBandwidthGroup] = []
+    nonisolated var appVersion: String { "1.0" }
+
+    func remoteTorrents() async -> [TorrentSnapshot] { [snapshot] }
+    func remoteSession() async -> SessionSnapshot { SessionSnapshot() }
+    func remoteDetail(_ id: TorrentID) async -> RemoteTorrentDetail? { nil }
+    func remotePerform(_ command: RemoteCommand) async throws {}
+    func remoteStates(_ ids: [TorrentID]?, needs: RemoteTorrentState.Needs) async -> [RemoteTorrentState] {
+        var state = RemoteTorrentState(snapshot: snapshot)
+        state.trackers = []
+        return [state]
+    }
+    func remoteChange(_ ids: [TorrentID], _ c: RemoteTorrentChanges) async throws { changes.append(c) }
+    func remoteApplySettings(_ s: RemoteSessionSettings) async throws { settings.append(s) }
+    func remoteSetGroup(_ group: RemoteBandwidthGroup) async throws { groups.append(group) }
+    func remoteAction(_ ids: [TorrentID], _ action: RemoteTorrentAction) async throws {}
+    func remoteAdd(_ request: RemoteAddRequest) async throws -> RemoteAddResult { throw RemoteActionError("unsupported") }
+    func remoteSettings() async -> RemoteSessionSettings { RemoteSessionSettings() }
+    func remoteStatistics() async -> RemoteStatistics { RemoteStatistics() }
+    func remoteGroups() async -> [RemoteBandwidthGroup] { groups }
+    func remotePortTest(ipv6: Bool) async -> Bool? { nil }
+    func remoteUpdateBlocklist() async throws -> Int { 0 }
+    func remoteFreeSpace(_ path: String) async -> (free: Int64, total: Int64)? { nil }
+}
+
 /// Drives /transmission/rpc through the full request pipeline, as a Transmission app would.
 private struct RPCHarness {
     let handler: RemoteRequestHandler
@@ -10,7 +40,8 @@ private struct RPCHarness {
     let audit: RecordingAuditSink
     let now = Date(timeIntervalSince1970: 1_790_000_000)
 
-    static func make(enabled: Bool = true, transmissionOnly: Bool = false, username: String = "torrentia") async throws -> RPCHarness {
+    static func make(enabled: Bool = true, transmissionOnly: Bool = false, username: String = "torrentia",
+                     extended: ExtendedDataSource? = nil) async throws -> RPCHarness {
         var configuration = RemoteAccessConfiguration.enabledLoopback
         configuration.transmissionRPCEnabled = enabled
         configuration.transmissionUsername = username
@@ -21,7 +52,7 @@ private struct RPCHarness {
         let policy = HostPolicy.make(configuration: configuration, port: PipelineHarness.port, usesTLS: false,
                                      localAddresses: [], hostNames: [])
         let handler = RemoteRequestHandler(configuration: configuration, hostPolicy: policy, credentials: credentials,
-                                           dataSource: dataSource, audit: audit, transmissionOnly: transmissionOnly)
+                                           dataSource: extended ?? dataSource, audit: audit, transmissionOnly: transmissionOnly)
         return RPCHarness(handler: handler, dataSource: dataSource, audit: audit)
     }
 
@@ -47,6 +78,38 @@ private struct RPCHarness {
 
 @Suite("Transmission remote protocol")
 struct TransmissionRPCTests {
+    @Test("Absurd numbers from a client are refused or capped, never a crash", arguments: [
+        #"{"method":"torrent-set","arguments":{"ids":[1],"downloadLimit":9223372036854775807,"uploadLimit":-9223372036854775808}}"#,
+        #"{"method":"torrent-set","arguments":{"ids":[1],"trackerReplace":[-1,"https://a.example/announce"]}}"#,
+        #"{"method":"torrent-set","arguments":{"ids":[1],"trackerReplace":[-9223372036854775808,"https://a.example/announce"],"trackerRemove":[-1]}}"#,
+        #"{"method":"torrent-set","arguments":{"ids":[1],"files-wanted":[-1],"files-unwanted":[-5],"priority-high":[-2,9223372036854775807]}}"#,
+        #"{"method":"torrent-set","arguments":{"ids":[1],"seedRatioLimit":"nan","seedRatioMode":1}}"#,
+        #"{"method":"session-set","arguments":{"speed-limit-down":9223372036854775807,"speed-limit-down-enabled":true,"alt-speed-up":1e300,"seedRatioLimit":"inf","seedRatioLimited":true,"idle-seeding-limit":9223372036854775807,"idle-seeding-limit-enabled":true}}"#,
+        #"{"method":"group-set","arguments":{"name":"g","speed-limit-down":9223372036854775807,"speed-limit-up":-9223372036854775808}}"#,
+    ])
+    func hostileNumbers(_ body: String) async throws {
+        let source = ExtendedDataSource()
+        let h = try await RPCHarness.make(extended: source)
+        let response = await h.call(body)
+        #expect(response.status == 200)
+        #expect(response.json?["result"] as? String == "success")
+        for change in await source.changes {
+            #expect((change.filePriorities ?? [:]).keys.allSatisfy { $0 >= 0 })
+            if let limits = change.seedingLimits, let ratio = limits?.ratio { #expect(ratio.isFinite) }
+        }
+        for s in await source.settings { if let ratio = s.seedRatioLimit ?? nil { #expect(ratio.isFinite) } }
+    }
+
+    @Test("Numbers are clamped, never infinite, and file positions never negative")
+    func numberParsing() {
+        #expect(TransmissionRPC.int(NSNumber(value: Int64.max)) == TransmissionRPC.largestInt)
+        #expect(TransmissionRPC.int("-9223372036854775808") == -TransmissionRPC.largestInt)
+        #expect(TransmissionRPC.int(42) == 42)
+        #expect(TransmissionRPC.double("nan") == nil && TransmissionRPC.double("inf") == nil)
+        #expect(TransmissionRPC.double("1.5") == 1.5)
+        #expect(TransmissionRPC.fileIndices([-1, 0, 7]) == [0, 7])
+    }
+
     @Test("No credentials: 401 with a Basic challenge")
     func challenge() async throws {
         let h = try await RPCHarness.make()

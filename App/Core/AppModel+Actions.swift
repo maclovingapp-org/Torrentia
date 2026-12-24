@@ -265,21 +265,21 @@ extension AppModel {
         }
     }
 
-    /// What "Move Data to Trash" removes: the top-level items the torrent's files really live in,
-    /// read from libtorrent so files renamed in the Files pane are included. Never something
-    /// another torrent in the library also uses (cross-seeds share their data).
+    /// What "Move Data to Trash" removes: the items the torrent's files really live in, read from
+    /// libtorrent so files renamed in the Files pane are included. Never something another
+    /// torrent in the library uses, or a file that isn't the torrent's (see `TrashPlanner`).
     private func trashTargets(_ id: TorrentID) async -> [URL] {
         guard let row = store.rows[id], !row.snapshot.savePath.isEmpty else { return [] }
-        let base = URL(fileURLWithPath: row.snapshot.savePath)
-        var tops = Set<String>()
-        for file in await engine.files(id) ?? [] {
-            if let first = file.path.split(separator: "/").first { tops.insert(String(first)) }
-        }
-        if tops.isEmpty { tops.insert(row.name) }
-        let shared = Set(store.rows.values.filter { $0.id != id && $0.snapshot.savePath == row.snapshot.savePath }.map(\.name))
-        return tops.subtracting(shared).sorted()
-            .map { base.appendingPathComponent($0) }
-            .filter { FileManager.default.fileExists(atPath: $0.path) }
+        let savePath = row.snapshot.savePath
+        let hashes = [row.snapshot.infoHashes.v1, row.snapshot.infoHashes.v2].compactMap { $0 }
+        var files = (await engine.files(id) ?? []).filter { !$0.attributes.contains(.padFile) }.map(\.path)
+        if files.isEmpty { files = [row.name] }
+        let neighbours = store.rows.values.filter { $0.id != id && !$0.snapshot.savePath.isEmpty }
+            .map { TrashPlanner.Neighbour(savePath: $0.snapshot.savePath, topNames: [$0.name, $0.originalName]) }
+        await bookmarks.accessCovering(path: savePath)
+        return await Task.detached { [files] in
+            TrashPlanner.targets(savePath: savePath, files: files, infoHashes: hashes, neighbours: neighbours)
+        }.value
     }
 
     // MARK: Moving data
